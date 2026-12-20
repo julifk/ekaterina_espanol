@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Español con Julia</title>
+<style>
+:root{--bg:#F6F4EF;--surface:#fff;--ink:#1d2433;--muted:#5b6475;--line:#d9d6cc;--accent:#1d2433;--accent-ink:#fff;--good:#1f7a4d;--good-bg:#e4f4ea;--bad:#b3261e;--bad-bg:#fbe8e6;--star:#c98a00}
+@media (prefers-color-scheme:dark){:root{--bg:#141922;--surface:#1d2430;--ink:#eef0f4;--muted:#a5adbd;--line:#334055;--accent:#eef0f4;--accent-ink:#141922;--good:#6fd39b;--good-bg:#17382a;--bad:#ff8f86;--bad-bg:#412221;--star:#f0b429}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+h1{margin:0 0 6px;font-size:1.9rem;line-height:1.2}h2{margin:28px 0 10px;font-size:1.15rem}
+.ru{color:var(--muted)}
+.hero{padding:8px 0 12px}
+.stats{display:flex;gap:12px;margin:12px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px}.stat b{display:block;font-size:1.35rem}.stat span{color:var(--muted);font-size:.92rem}
+a.u,button.u{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;color:inherit;text-decoration:none;min-height:48px;cursor:pointer;font:inherit}
+a.u:hover,button.u:hover{border-color:var(--ink)}
+a.u:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.n{background:var(--accent);color:var(--accent-ink);border-radius:6px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.u small{display:block;color:var(--muted)}.u b{display:block}
+.stars{margin-left:auto;color:var(--star);white-space:nowrap;letter-spacing:1px}
+.u.done{border-color:var(--good)}
+.priv{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:14px 0;font:inherit;min-height:44px}
+.back{background:none;border:0;color:var(--muted);cursor:pointer;padding:10px 0;font:inherit;min-height:44px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 16px}.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.q{font-size:1.15rem;margin:6px 0 14px}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted);margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer;font:inherit}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+input.ans{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:8px;font:inherit;background:var(--surface);color:var(--ink)}
+.btn{min-height:48px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:8px;border:1px solid var(--line)}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}.fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb strong{display:block;margin-bottom:4px}
+mark{background:#fde68a;color:#1d2433;padding:0 4px;border-radius:3px}
+.result{text-align:center;padding:10px 0}.result .big{font-size:2.4rem;color:var(--star);letter-spacing:4px}
+.hint{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head><body><main id="app"></main>
+<script src="tracker.js"></script>
+<script>
+/* q = [question, [options], index of correct option, explanation]; a 5th item "e" marks a point from Jekaterina's own corrections */
+var UNITS=[
+{id:"u1",date:"10.09.2025",title:"Subjuntivo e indicativo",desc:"Certeza, duda, deseo, emoción",qs:[
+["No creo que él ___ razón.",["tenga","tiene","tendrá","tuviera"],0,"«No creo que» expresa duda o negación → subjuntivo."],
+["Sé que tú ___ a la fiesta.",["vengas","vienes","vinieras","venir"],1,"«Sé que» expresa certeza → indicativo."],
+["Es importante que ustedes ___ para el examen.",["estudian","estudien","estudiaban","estudiarán"],1,"Expresión impersonal de recomendación/importancia → subjuntivo."],
+["Es evidente que ellos ___ para el examen.",["estudien","estudian","estudiaran","estudiarían"],1,"«Es evidente que» = hecho claro → indicativo."],
+["Te llamo antes de que tú ___.",["sales","salgas","saliste","saldrás"],1,"«Antes de que» siempre lleva subjuntivo: la acción aún no ha ocurrido."],
+["Me alegra que tú ___ bien.",["estás","estés","estabas","estarás"],1,"Emoción ante algo incierto → subjuntivo."],
+["Busco un libro que ___ la historia de España.",["explica","explique","explicaba","explicó"],1,"Busco algo desconocido o que quizá no existe → subjuntivo."],
+["Tengo un libro que ___ la historia de España.",["explique","explica","explicara","explicaría"],1,"El libro existe y lo conozco → indicativo."]]},
+{id:"u2",date:"17.09.2025",title:"El condicional",desc:"«Бы»: cortesía, deseos, hipótesis",qs:[
+["Nosotros ___ en el campo. (vivir) — Мы бы жили в деревне.",["viviríamos","viviremos","vivíamos","vivimos"],0,"Condicional = infinitivo + -ía, -ías, -ía, -íamos, -íais, -ían."],
+["¿Qué petición suena más amable?",["Ayúdame.","¿Puedes ayudarme?","¿Podrías, por favor, ayudarme?","Necesito que me ayudes."],2,"El condicional (podrías) suaviza la petición."],
+["Yo ___ más tiempo libre, pero no puedo. (tener)",["tendría","tenería","tendré","tenía"],0,"Irregular: tener → tendr- + terminación del condicional."],
+["Si pudiera, ella ___ el viaje. (hacer)",["haría","hacería","hará","hizo"],0,"Irregular: hacer → har-; decir → dir-; poder → podr-; salir → saldr-."]]},
+{id:"u3",date:"Otoño 2025",title:"Todavía, ya no, ahora sí; soler",desc:"Hábitos y cambios en el pasado",qs:[
+["Antes comía mucha carne, pero ___.",["ya no","todavía","ahora sí","aún sí"],0,"«Ya no» = antes sí, ahora no."],
+["Antes vivía con mis padres y ___ vivo con ellos.",["ya no","todavía","ahora sí","nunca"],1,"«Todavía» = la situación continúa."],
+["Antes no hacía ejercicio, pero ahora ___ hago.",["sí lo","no lo","ya no lo","todavía lo"],0,"«Ahora sí (lo) + verbo» = antes no, ahora sí."],
+["Antes yo ___ gastar todo mi dinero en ropa.",["solía","suelo","solí","soliendo"],0,"soler + infinitivo: en pasado → solía; en presente → suelo."],
+["¿Cuál es la frase correcta?",["Ye he hecho los deberes.","Ya he hecho los deberes.","Yá he hecho los deberes.","Ya hice he los deberes."],1,"«Ye» no existe: es «ya».","e"],
+["«Quedamos en un café» significa…",["Мы договорились встретиться в кафе","Мы остались в кафе","Мы вышли из кафе","Мы работаем в кафе"],0,"quedar (con alguien / en un lugar) = acordar un encuentro; quedarse = permanecer."]]},
+{id:"u4",date:"Otoño 2025",title:"Imperfecto e indefinido",desc:"Fondo de la historia vs. hechos puntuales",qs:[
+["Cuando era niño, yo ___ en la calle todos los días.",["jugaba","jugué","he jugado","había jugado"],0,"Hábito en el pasado → imperfecto."],
+["De repente, el teléfono ___.",["sonaba","sonó","ha sonado","sonaría"],1,"«De repente» = hecho puntual que interrumpe → indefinido."],
+["Ayer ___ al médico.",["fuí","fui","fuì","fué"],1,"fui, fue, vi, vio, dio se escriben sin tilde.","e"],
+["Mientras él hablaba, yo ___ notas.",["tomé","tomaba","tomaría","tomo"],1,"Dos acciones simultáneas → imperfecto + imperfecto.","e"],
+["Cuando llegué, ellos ya ___.",["cenaban","habían cenado","cenarán","cenan"],1,"«Ya» + acción terminada ANTES de otra en el pasado → pluscuamperfecto.","e"],
+["Anoche ___ una película muy interesante.",["ví","vi","vió","veía"],1,"vi se escribe sin tilde.","e"],
+["Nosotros ___ muy felices en esa época.",["éramos","fuimos","hemos sido","seremos"],0,"Descripción de una época → imperfecto."]]},
+{id:"u5",date:"12.08 – 16.09.2026",title:"El futuro",desc:"Futuro simple e ir a + infinitivo",qs:[
+["¡Mira esas nubes negras! ___",["Va a llover.","Lloverá.","Llovió.","Llovía."],0,"Predicción por señales evidentes → ir a + infinitivo."],
+["No contesta al teléfono. ___ dormido.",["Estará","Estaba","Estuvo","Estaría"],0,"El futuro simple expresa suposición sobre el presente: «Наверное, он спит»."],
+["Mañana ___ a mi hermana en la estación. (recibir)",["voy a recibir","recibía","recibí","recibiendo"],0,"Plan ya decidido → ir a + infinitivo."],
+["Creo que este perfume ___ a vainilla y canela. (oler)",["olerá","olía","oleré","olió"],0,"Opinión/suposición → futuro simple, 3.ª persona."],
+["Esta noche yo ___ una tortilla de patatas. (hacer)",["haré","haceré","hago","haría"],0,"hacer es irregular en futuro: har-."],
+["Gracias a la medicina, las personas ___ más años.",["vivirán","viviremos","vivía","vivirían"],0,"Sujeto «las personas» → vivirán."]]},
+{id:"u6",date:"30.09.2026",title:"Repaso: emociones y tiempos verbales",desc:"Perfecto, subjuntivo, expresiones útiles",qs:[
+["Esta mañana ___ a Ana en el supermercado.",["he visto","vi","veía","había visto"],0,"«Esta mañana» = periodo no terminado → pretérito perfecto."],
+["Hace tres días ___ el curso.",["empecé","he empezado","empezaba","empiezo"],0,"«Hace + periodo» = momento concreto del pasado → indefinido."],
+["Espero que los científicos ___ a reciclar los residuos.",["aprendan","aprenden","aprenderán","aprendieron"],0,"«Espero que» → subjuntivo."],
+["Me molesta que la gente ___ tarde.",["llegue","llega","llegará","llegó"],0,"Emoción + que (otro sujeto) → subjuntivo."],
+["«Se me da bien organizar» significa…",["У меня хорошо получается организовывать","Мне трудно организовывать","Мне нравится порядок","Я всегда организую"],0,"Se me da bien/mal + infinitivo."],
+["En mi oficina no hay ___ problema.",["ningún","ninguno","nadie","alguien"],0,"Ninguno → ningún delante de sustantivo masculino singular."],
+["Tienes que conocer ___ mucha gente en un trabajo nuevo.",["a","de","en","con"],0,"«A» personal: complemento directo de persona."]]},
+{id:"u7",date:"Unidad 4",title:"Vocabulario: personalidad y trabajo",desc:"Carácter, buena educación, profesiones",qs:[
+["Una persona que se fija en todos los detalles es…",["observador(a)","mandón/ona","vago/a","insensible"],0,"Observador(a) — наблюдательный."],
+["Me ___ levantarme temprano los lunes.",["cuesta","resulta","doy","gusto"],0,"Costar + infinitivo: me cuesta levantarme."],
+["Cuando veo esa película, siempre ___: es muy emotiva.",["me conmuevo","me preparo","me invierto","me controlo"],0,"Conmoverse — растрогаться."],
+["Hacer una gestión administrativa es hacer un…",["compromiso","rendimiento","trámite","éxito"],2,"Trámite — административная процедура."],
+["Si un empleado produce mucho, su ___ es alto.",["rendimiento","compromiso","convenio","permiso"],0,"El rendimiento — продуктивность."],
+["Un psicólogo que entiende lo que sienten los demás tiene mucha ___.",["empatía","inauguración","trámite","trayectoria"],0,"La empatía."]]}
+];
+/* Próximamente, en el orden del cuaderno de clase */
+var SOON=["Era vs. fue","Pretérito imperfecto de subjuntivo (-ra / -se) y si + condicional","Por y para","Indicativo o subjuntivo en pasado: reacciones y sorpresas","Subjuntivo de haber · cualquier / cualquiera","Registro formal y convocatorias","Verbos reflexivos y recíprocos","Pretérito perfecto vs. indefinido","Volver a vernos (libro del alumno)"];
+
+/* Unidades del cuaderno, completadas */
+UNITS.push(
+{id:"u8",date:"2025–2026",title:"Era o fue",desc:"Descripción vs. hecho terminado",qs:[
+["Cuando yo ___ pequeña, jugaba todos los días en el parque.",["era","fue","fui","sería"],0,"Hábito y descripción, sin límites claros → era."],
+["La boda de mi prima ___ el sábado pasado.",["era","fue","sería","había sido"],1,"Un solo evento terminado → fue."],
+["Madrid ___ una ciudad muy tranquila hace 20 años.",["era","fue","es","será"],0,"Descripción de cómo era algo en el pasado → era."],
+["___ una experiencia increíble. (ya terminó)",["Era","Fue","Sería","Es"],1,"Valoramos un hecho completo → fue."],
+["___ un día soleado y todos paseaban por la playa.",["Fue","Era","Será","Fuera"],1,"Fondo de la historia (tiempo, ambiente) → era."]]},
+{id:"u9",date:"2025–2026",title:"Imperfecto de subjuntivo (-ra / -se)",desc:"Hipótesis, deseos y reacciones en pasado",qs:[
+["Si yo ___ rico, viajaría por el mundo. (ser)",["soy","fuera","seré","fui"],1,"Si + imperfecto de subjuntivo + condicional."],
+["Si tuviera más tiempo, ___ más idiomas. (aprender)",["aprendería","aprendiera","aprendo","aprendí"],0,"Resultado hipotético → condicional."],
+["Quería que tú ___ a la fiesta. (venir)",["vengas","vinieras","vienes","viniste"],1,"Deseo en pasado + que → imperfecto de subjuntivo."],
+["Esperaba que los resultados ___ buenos. (ser)",["son","fueran","serán","fueron"],1,"«Esperaba que» → imperfecto de subjuntivo."],
+["¿Cómo se forma el imperfecto de subjuntivo?",["Desde la 3.ª persona plural del indefinido: hablaron → hablara","Desde el infinitivo + -ía","Desde la 1.ª persona del presente","Con haber + participio"],0,"hablaron → hablara/hablase; tuvieron → tuviera/tuviese."]]},
+{id:"u10",date:"2025–2026",title:"Por y para",desc:"Causa, finalidad, plazo y preposiciones",qs:[
+["Este regalo es ___ ti.",["por","para","de","en"],1,"Destinatario → para."],
+["Gracias ___ tu ayuda.",["para","por","de","a"],1,"Causa o agradecimiento → por."],
+["Estudio español ___ trabajar en España.",["por","para","de","con"],1,"Finalidad → para."],
+["Paseamos ___ el parque.",["por","para","en","hasta"],0,"Lugar aproximado o tránsito → por."],
+["Necesito el informe ___ el viernes.",["por","para","de","desde"],1,"Plazo, fecha límite → para."],
+["Estoy pensando seriamente ___ cambiar de trabajo.",["en","de","a","con"],0,"Pensar en."],
+["Me ilusiona la idea ___ viajar sola.",["de","en","a","con"],0,"La idea de + infinitivo."]]},
+{id:"u11",date:"2025–2026",title:"Indicativo o subjuntivo en pasado",desc:"Opiniones, sorpresas y reacciones",qs:[
+["Pensaba que ___ más fácil.",["fuera","era","sea","sería"],1,"Creencia afirmativa → indicativo."],
+["No pensaba que ___ tan difícil.",["era","fuera","es","fue"],1,"Negación de opinión → subjuntivo."],
+["Me sorprendió que ___ tanta gente.",["había","hubiera","hay","habrá"],1,"Emoción o reacción + que → subjuntivo."],
+["Sabía que ya ___ salido.",["hubiera","había","haya","habría"],1,"«Sabía que» → indicativo."],
+["Esperaba que me ___ antes. (llamar)",["llamas","llamaras","llamarás","llamaste"],1,"Expectativa → subjuntivo."]]},
+{id:"u12",date:"2025–2026",title:"Subjuntivo con haber · cualquier / cualquiera",desc:"Pretérito perfecto de subjuntivo",qs:[
+["Me alegra que tú ___ antes de la reunión. (llegar)",["has llegado","hayas llegado","llegues","llegaras"],1,"Emoción + acción terminada → haya/hayas + participio."],
+["Dudo que ella ___ todo lo que dijo. (entender)",["ha entendido","haya entendido","entienda","entendiera"],1,"Duda + acción completada → subjuntivo perfecto."],
+["Es posible que nosotros ___ un detalle importante. (olvidar)",["hemos olvidado","hayamos olvidado","olvidamos","olvidáramos"],1,"Probabilidad → hayamos + participio."],
+["___ persona con experiencia puede participar.",["Cualquiera","Cualquier","Cualquieras","Cuales"],1,"Delante de un sustantivo → cualquier."],
+["No es alguien especial, es ___.",["cualquiera","cualquier","cualesquiera","cual"],0,"Sin sustantivo → cualquiera."]]},
+{id:"u13",date:"2025–2026",title:"Registro formal y convocatorias",desc:"Lenguaje de bases, ofertas y becas",qs:[
+["Convocatoria: ___ participar cualquier grupo de tres o más personas.",["Podrá","Puede de","Pudo","Podría que"],0,"Futuro de «poder»: forma habitual en textos formales."],
+["Es imprescindible que los candidatos ___ sus canciones en YouTube.",["han publicado","hayan publicado","publican","publicaban"],1,"Expresión impersonal + acción terminada → hayan + participio."],
+["Para optar al premio será necesario ___ al menos 90 puntos.",["haber recibido","habiendo recibido","he recibido","recibir hubo"],0,"Infinitivo compuesto: haber + participio."],
+["Quienes ___ sus propias canciones pueden interpretarlas.",["tiengan","tengan","tienen que","teniendo"],1,"Tener → tengan (e → ie solo en formas con raíz acentuada).","e"],
+["___ deseen participar deberán inscribirse antes del 1 de mayo.",["Quienes","Quien","Quién","Cuyos"],0,"Quienes = las personas que (plural, formal)."]]},
+{id:"u14",date:"2025–2026",title:"Verbos reflexivos y recíprocos",desc:"Me levanto, nos vemos, se reúnen",qs:[
+["Yo ___ muy temprano porque tengo mucho trabajo.",["levanto","me levanto","se levanta","levantarse"],1,"La acción recae sobre uno mismo → reflexivo."],
+["Nosotros ___ en el café todos los viernes.",["vemos","nos vemos","se ven","me veo"],1,"Dos o más personas, acción mutua → recíproco."],
+["Pedro y Juan ___ después de muchos años sin hablar.",["encuentran","se encuentran","me encuentro","encontrar"],1,"Recíproco: se encuentran."],
+["Nosotros ___ muy bien con nuestros vecinos.",["llevamos","nos llevamos","se llevan","llevarse"],1,"Llevarse bien/mal con alguien."],
+["Tú ___ demasiado por las pequeñas cosas.",["preocupas","te preocupas","se preocupa","preocupar"],1,"Preocuparse por."],
+["Ellos ___ cada semana para hablar de trabajo.",["reúnen","se reúnen","reunen","me reúno"],1,"Reunirse: recíproco."]]},
+{id:"u15",date:"2025–2026",title:"Pretérito perfecto o indefinido",desc:"Hoy, esta semana · ayer, en 2020",qs:[
+["Hoy ___ temprano. (levantarse)",["me levanté","me he levantado","me levantaba","me levantaría"],1,"«Hoy» = el periodo no ha terminado → perfecto."],
+["Ayer ___ temprano. (levantarse)",["me he levantado","me levanté","me levantaba","me levanto"],1,"«Ayer» = periodo terminado → indefinido."],
+["Nunca ___ en avión. (viajar)",["viajé","he viajado","viajaba","viajaré"],1,"«Nunca / alguna vez» → perfecto."],
+["En 2020 ___ en Madrid. (vivir)",["he vivido","viví","vivo","viviré"],1,"Fecha concreta → indefinido (no: «he vivido»).","e"],
+["Esta semana ___ muy ocupado. (estar)",["fui","he estado","estuve","estaba"],1,"«Esta semana» no ha terminado → he estado.","e"],
+["Ayer ___ pan. (comprar)",["he comprado","compré","compraba","compro"],1,"«Ayer» → indefinido.","e"],
+["¿Cuál es la frase correcta?",["Alguna vez has comido paella?","¿Alguna vez has comido paella?","¿Alguna vez hayas comido paella?","¿Alguna vez comes paella?"],1,"No olvides el signo ¿ al principio de la pregunta.","e"]]},
+{id:"u16",date:"2025–2026",title:"Volver a vernos",desc:"Relaciones, rutina y zona de confort",qs:[
+["Cuando veo a mi vecino, siempre le ___ la mano.",["doy","pongo","tomo","hago"],0,"Dar la mano = saludar."],
+["Ayer me ___ con un amigo en la calle.",["quedé","encontré","relacioné","evité"],1,"Encontrarse con alguien (por casualidad)."],
+["Vamos a ___ mañana para tomar algo.",["quedar","quedarnos","quedarse","quedo"],0,"Quedar con personas; quedarse en un lugar.","e"],
+["Estoy cansada de la rutina: quiero ___ un año sabático.",["tomar","tomarme","tomando","tomé"],1,"Tomarse + algo (un descanso, un año sabático) = para uno mismo.","e"],
+["Para aprender bien, necesitas ___ y memorizar información.",["concentrarse","concentrarte","concentrarme","concentrar"],1,"El pronombre concuerda con el sujeto: tú → concentrarte.","e"],
+["«Salir de la zona de confort» significa…",["vivir tranquilo","hacer algo nuevo o difícil","quedarse en casa","evitar riesgos"],1,"Es probarse a uno mismo."],
+["«Dar recuerdos» significa…",["olvidar","enviar saludos a otra persona","memorizar","regalar objetos"],1,"Dale recuerdos a tu madre = Передай привет."]]},
+{id:"u17",date:"07.10.2026",title:"Repaso 7 octubre",desc:"Gustos y opiniones: me gusta, me molesta, me da igual",qs:[
+["Los domingos ______ (I love) pasear por la playa.",["me encanta", "me fascina"],-1,"Me encanta + инфинитив (подлежащее то же): Me encanta pasear.","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["______ (I'm passionate about) la historia del arte.",["me apasiona"],-1,"Me apasiona + ед. число: la historia. Если мн. число — me apasionan.","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["______ (I hate) estar en el centro de atención.",["odio"],-1,"Odio + инфинитив. Это обычный глагол: odio, odias, odia…","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["______ (I can't stand) las personas groseras.",["no soporto", "no aguanto"],-1,"No soporto + сущ. / инфинитив / que + subjuntivo.","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["______ (It bothers me) cuando alguien no contesta el teléfono.",["me molesta"],-1,"Me molesta + инфинитив или que + subjuntivo. Здесь «cuando» + индикатив: no contesta.","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["______ (I don't mind / it's all the same to me) si comemos pizza o pasta.",["me da igual", "me da lo mismo", "me es igual"],-1,"Me da igual / Me da lo mismo — мне всё равно.","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["______ (I like) los libros con personajes interesantes.",["me gustan"],-1,"Gustar согласуется с предметом: los libros → me gustan (мн. число).","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["______ (I don't mind) esperar un poco, no tengo prisa.",["no me importa"],-1,"No me importa + инфинитив — не возражаю, мне не мешает.","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["A mi hermana ______ (she loves) viajar con su familia.",["le encanta"],-1,"A mi hermana → le encanta. A mí → me, a ti → te, a él/ella → le, a nosotros → nos, a ellos → les.","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["______ (I don't like) madrugar los lunes.",["no me gusta"],-1,"No me gusta + инфинитив. Отрицание «no» стоит перед «me».","","Escribe la expresión correcta en español. El significado está entre paréntesis."],
+["Me gusta que mi profesora ___ con ejemplos.",["explique", "explica"],0,"Подлежащее меняется (yo → mi profesora): me gusta que + subjuntivo → explique.","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["Odio ___ tarde al trabajo.",["llegar", "que llegar"],0,"Подлежащее то же (я ненавижу, я опаздываю) → инфинитив. «Que llegar» невозможно.","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["No soporto que la gente ___ en el cine.",["hable", "habla"],0,"Другое подлежащее (la gente) → que + subjuntivo: hable.","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["Me encanta ___ con mi familia.",["viajar", "que viajar"],0,"Одно подлежащее → инфинитив: Me encanta viajar.","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["Me molesta que mis vecinos ___ ruido por la noche.",["hagan", "hacen"],0,"Me molesta que + subjuntivo. Hacer → hagan (hago → hag-).","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["Me apasiona ___ novelas históricas.",["leer", "que leer"],0,"Одно подлежащее → инфинитив: Me apasiona leer.","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["Me da igual que ___ al cine o al teatro.",["vayamos", "vamos"],0,"Me da igual que + subjuntivo. Ir → vayamos (nosotros).","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["No me importa que mi hijo ___ tarde los sábados.",["se levante", "se levanta"],0,"Другое подлежащее (mi hijo) → subjuntivo: se levante.","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["Me gusta que mis amigos me ___ los domingos.",["llamen", "llaman"],0,"Другое подлежащее (mis amigos) → subjuntivo: llamen.","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."],
+["No soporto que me ___ cuando hablo.",["interrumpan", "interrumpen"],0,"No soporto que + subjuntivo: interrumpan.","","Elige la opción correcta. Mismo sujeto → infinitivo. Sujeto distinto → que + subjuntivo."]]}
+);
+/* Orden cronológico del cuaderno */
+var ORDER=["u1","u2","u8","u9","u10","u11","u12","u13","u14","u15","u16","u3","u4","u5","u6","u7","u17"];
+UNITS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id)});
+SOON=[];
+
+</script>
+<script>
+(function(){
+var KEY="yk",P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+var UL=(typeof UNITS!=="undefined"&&UNITS)||[];
+/* Repasos recientes. Para añadir uno nuevo: una línea más abajo (el número lo pone la lista sola). */
+var REPASOS=[
+ ["repaso-14-octubre-2026.html","Repaso Unidad 18: 14 octubre 2026",18],
+ ["repaso-21-octubre-2026.html","Repaso Unidad 19: 21 octubre 2026",19],
+ ["repaso-28-octubre-2026.html","Repaso Unidad 20: 28 octubre 2026",20],
+ ["repaso-11-noviembre-2026.html","Repaso Unidad 21: 11 noviembre 2026",21],
+  ["repaso-18-noviembre-2026.html","Repaso Unidad 22: 18 noviembre 2026",22],
+  ["repaso-25-noviembre-2026.html","Repaso Unidad 23: 25 noviembre 2026",23],
+  ["unidad-24-intercambio-navideno.html","Unidad 24: Intercambio navideño",24,"Película, vocabulario y expresiones · Фильм, лексика и выражения"],
+  ["repaso-9-diciembre-2026.html","Repaso Unidad 25: 9 diciembre 2026",25]
+];
+/* Repasos antiguos: se colocan en la lista según su fecha (30 sept. tras u6, Unidad 4 tras u7) */
+var OLDREPASOS=[
+ ["repaso-30-septiembre-2026.html","Repaso 30 septiembre 2026"],
+ ["repaso-unidad-4-trabajo.html","Repaso Unidad 4: Trabajo"]
+];
+var app=document.getElementById("app");
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function norm(s){return String(s).toLowerCase().replace(/[¿?¡!.,;:"“”()]/g,"").replace(/\s+/g," ").trim()}
+function noAcc(s){return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function track(fn){try{if(window.Tracker&&Tracker[fn])Tracker[fn].apply(Tracker,[].slice.call(arguments,1))}catch(e){}}
+function stars(n){return "★".repeat(n)+"☆".repeat(3-n)}
+
+/* ---------- HOME ---------- */
+function home(){
+  app.innerHTML="";track("section","Inicio");
+  var hero=el("div","hero");hero.appendChild(el("h1",null,"¡Hola, Jekaterina!"));
+  hero.appendChild(el("p",null,"Tu curso de español: unidades, repasos y ejercicios."));
+  var r=el("p","ru","Материалы курса: уроки, повторение и упражнения.");r.lang="ru";hero.appendChild(r);app.appendChild(hero);
+  var tot=0,done=0;UL.forEach(function(u){var s=(P[u.id]||{}).stars||0;tot+=s;if(s)done++});
+  var st=el("div","stats");
+  [[done+" / "+UL.length,"Unidades hechas"],[tot+" / "+UL.length*3,"Estrellas"]].forEach(function(x){var d=el("div","stat");d.appendChild(el("b",null,x[0]));d.appendChild(el("span",null,x[1]));st.appendChild(d)});
+  app.appendChild(st);
+  var h2=el("h2",null,"Unidades y repasos · Уроки и повторение");app.appendChild(h2);
+  app.appendChild(el("p","hint","Lo más reciente arriba, lo más antiguo abajo. · Самое новое сверху, самое старое внизу."));
+  var all=[];
+  UL.forEach(function(u){
+    all.push({t:"u",u:u});
+    if(u.id==="u6")all.push({t:"r",href:OLDREPASOS[0][0],title:OLDREPASOS[0][1]});
+    if(u.id==="u7")all.push({t:"r",href:OLDREPASOS[1][0],title:OLDREPASOS[1][1]});
+  });
+  REPASOS.forEach(function(r){all.push({t:"r",href:r[0],title:r[1],sub:r[3]})});
+  all.forEach(function(x,i){x.n=i+1});
+  all.reverse();
+  all.forEach(function(x){
+    if(x.t==="r"){
+      var ar=el("a","u u-r");ar.href=x.href;
+      ar.appendChild(el("span","n",String(x.n)));
+      var mr=el("span");mr.appendChild(el("b",null,x.title));mr.appendChild(el("small",null,x.sub||"Repaso de clase · Повторение с урока"));ar.appendChild(mr);
+      ar.setAttribute("aria-label","Número "+x.n+": "+x.title);
+      app.appendChild(ar);return;
+    }
+    var u=x.u,s=(P[u.id]||{}).stars||0;
+    var a=el("a","u"+(s===3?" done":""));a.href="#u="+encodeURIComponent(u.id);
+    a.appendChild(el("span","n",String(x.n)));
+    var m=el("span");m.appendChild(el("b",null,u.title));m.appendChild(el("small",null,u.date+" · "+u.desc));a.appendChild(m);
+    a.appendChild(el("span","stars",stars(s)));
+    a.setAttribute("aria-label","Número "+x.n+": "+u.title+", "+s+" de 3 estrellas");
+    app.appendChild(a)});
+  if(!UL.length)app.appendChild(el("p","ru","No se han cargado las unidades."));
+  var f=el("footer");var b=el("button","priv","Privacidad · Конфиденциальность");b.type="button";
+  b.onclick=function(){if(window.Tracker&&Tracker.showConsent)Tracker.showConsent()};f.appendChild(b);app.appendChild(f);
+  window.scrollTo(0,0);
+}
+
+/* ---------- UNIT QUIZ ---------- */
+function unitView(id){
+  var u=UL.filter(function(x){return x.id===id})[0];if(!u){location.hash="";return}
+  var Q=u.qs.map(function(q,i){return{i:i,q:q[0],opts:q[1],c:q[2],why:q[3],mine:q[4]==="e",hint:q[5]||"",typed:q[2]===-1}});
+  var idx=0,right=0,tries={},wrong=[],queue=Q.slice();
+  track("section",u.title);
+  function head(){
+    app.innerHTML="";
+    var b=el("button","back","← Volver · Назад");b.type="button";b.onclick=function(){location.hash=""};app.appendChild(b);
+    var h=el("h1",null,u.title);app.appendChild(h);
+    var p=el("p","ru",u.date+" · "+u.desc);app.appendChild(p);
+  }
+  function show(){
+    if(idx>=queue.length)return end();
+    head();var q=queue[idx];
+    var bar=el("div","bar");var fill=el("i");fill.style.width=Math.round(idx/queue.length*100)+"%";bar.appendChild(fill);
+    bar.setAttribute("role","progressbar");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(queue.length));bar.setAttribute("aria-valuenow",String(idx));
+    app.appendChild(bar);
+    var card=el("div","card");
+    var meta=el("div");meta.appendChild(el("span","tag","Pregunta "+(idx+1)+" / "+queue.length));
+    if(q.mine)meta.appendChild(el("span","tag","Tu corrección · Из ваших исправлений"));
+    card.appendChild(meta);
+    card.appendChild(el("p","q",q.q));
+    if(q.hint)card.appendChild(el("p","hint",q.hint));
+    var fbBox=el("div");fbBox.setAttribute("aria-live","polite");
+    var answered=false;
+    function finish(ok,given,expected){
+      if(answered)return;answered=true;
+      tries[q.i]=(tries[q.i]||0)+1;
+      if(ok)right++;else if(wrong.indexOf(q.i)<0)wrong.push(q.i);
+      track("answer",{id:u.id+"-q"+(q.i+1),section:u.title,ok:ok,given:given,expected:expected,prompt:q.q,attempt:tries[q.i]});
+      var fb=el("div","fb "+(ok?"ok":"bad"));
+      fb.appendChild(el("strong",null,ok?"✓ Correcto · Верно":"✕ Todavía no · Пока нет"));
+      if(!ok){var e=el("p");e.appendChild(document.createTextNode("Respuesta correcta · Правильный ответ: "));e.appendChild(el("mark",null,expected));fb.appendChild(e)}
+      fb.appendChild(el("p",null,q.why));
+      fbBox.appendChild(fb);
+      var nx=el("button","btn",idx+1>=queue.length?"Ver resultado · Результат":"Siguiente · Дальше");nx.type="button";
+      nx.onclick=function(){idx++;show()};fbBox.appendChild(nx);nx.focus();
+    }
+    if(q.typed){
+      var inp=el("input","ans");inp.type="text";inp.autocomplete="off";inp.setAttribute("autocapitalize","none");inp.setAttribute("spellcheck","false");inp.setAttribute("aria-label","Tu respuesta");
+      card.appendChild(inp);
+      var go=el("button","btn","Comprobar · Проверить");go.type="button";
+      function check(){
+        if(answered)return;var v=inp.value;if(!norm(v)){inp.focus();return}
+        var exact=q.opts.some(function(o){return norm(o)===norm(v)});
+        var loose=!exact&&q.opts.some(function(o){return noAcc(o)===noAcc(v)});
+        var ok=exact||loose;inp.disabled=true;go.disabled=true;
+        finish(ok,v,q.opts[0]+(q.opts.length>1?" ("+q.opts.slice(1).join(" / ")+")":""));
+        if(loose){var n=el("p",null,"Revisa los acentos · Проверьте ударения.");fbBox.firstChild.insertBefore(n,fbBox.firstChild.children[1])}
+      }
+      go.onclick=check;inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check()}});
+      card.appendChild(go);setTimeout(function(){inp.focus()},0);
+    }else{
+      var correct=q.opts[q.c];var box=el("div","opts");box.setAttribute("role","group");
+      shuffle(q.opts).forEach(function(o){
+        var b=el("button","opt",o);b.type="button";
+        b.onclick=function(){
+          if(answered)return;var ok=o===correct;
+          [].forEach.call(box.children,function(x){x.disabled=true;if(x.textContent===correct)x.classList.add("ok")});
+          if(!ok)b.classList.add("bad");
+          finish(ok,o,correct)};
+        box.appendChild(b)});
+      card.appendChild(box);
+    }
+    card.appendChild(fbBox);app.appendChild(card);
+  }
+  function end(){
+    head();
+    var total=Q.length,first=total-wrong.length;
+    var pct=first/total,s=pct>=0.9?3:pct>=0.7?2:pct>=0.5?1:0;
+    var prev=(P[u.id]||{}).stars||0;if(s>prev){P[u.id]={stars:s,best:Math.round(pct*100)};save()}else if(!P[u.id]){P[u.id]={stars:s,best:Math.round(pct*100)};save()}
+    var card=el("div","card result");
+    card.appendChild(el("div","big",stars(s)));
+    card.appendChild(el("h2",null,first+" de "+total+" a la primera · "+first+" из "+total+" с первого раза"));
+    card.appendChild(el("p","ru",s===3?"¡Excelente! · Отлично!":s>0?"Bien, puedes mejorar. · Хорошо, можно лучше.":"Repasa la explicación y vuelve a intentarlo. · Повторите объяснения и попробуйте снова."));
+    if(wrong.length){var b=el("button","btn","Repetir los errores · Повторить ошибки");b.type="button";
+      b.onclick=function(){queue=wrong.map(function(i){return Q[i]});wrong=[];idx=0;show()};card.appendChild(b)}
+    var b2=el("button","btn ghost","Repetir todo · Заново");b2.type="button";b2.style.marginLeft="8px";
+    b2.onclick=function(){queue=Q.slice();wrong=[];right=0;tries={};idx=0;show()};card.appendChild(b2);
+    app.appendChild(card);window.scrollTo(0,0);
+  }
+  show();
+}
+
+function route(){var m=/^#u=(.+)$/.exec(location.hash);if(m)unitView(decodeURIComponent(m[1]));else home()}
+window.addEventListener("hashchange",route);route();
+})();
+</script></body></html>
