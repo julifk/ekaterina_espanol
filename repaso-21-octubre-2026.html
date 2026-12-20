@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso Unidad 19: 21 octubre</title>
+<style>:root{color-scheme:light}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  /* Layout: a cuaderno page. Header with live progress, a tab strip, one exercise block at a time on grid paper. Spanish first, Russian beside it. */
+  --bg: #EEF2F7;
+  --grid: rgba(31, 79, 216, 0.07);
+  --surface: #FFFFFF;
+  --ink: #0F1A2B;
+  --muted: #586377;
+  --line: #D3DAE5;
+  --accent: #1F4FD8;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E4EBFC;
+  --mark-bg: #FFE45C;
+  --mark-fg: #2B2300;
+  --good: #0F7A55;
+  --good-bg: #E2F4EC;
+  --bad: #B3261E;
+  --bad-bg: #FCE8E6;
+  --font-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1422; --grid: rgba(138, 164, 255, 0.08); --surface: #162036; --ink: #E9EEF7; --muted: #9BA7BC;
+    --line: #2B3856; --accent: #8AA4FF; --accent-ink: #0D1422; --accent-soft: #223056;
+    --mark-bg: #E6C93A; --mark-fg: #1F1A00; --good: #5FD6A2; --good-bg: #10332A; --bad: #FF8F88; --bad-bg: #3B1C1B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1422; --grid: rgba(138, 164, 255, 0.08); --surface: #162036; --ink: #E9EEF7; --muted: #9BA7BC;
+  --line: #2B3856; --accent: #8AA4FF; --accent-ink: #0D1422; --accent-soft: #223056;
+  --mark-bg: #E6C93A; --mark-fg: #1F1A00; --good: #5FD6A2; --good-bg: #10332A; --bad: #FF8F88; --bad-bg: #3B1C1B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--ink);
+  font: 17px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 72px;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+mark { background: var(--mark-bg); color: var(--mark-fg); padding: 0 3px; border-radius: 2px; }
+.ru { color: var(--muted); }
+button .ru { color: inherit; opacity: .85; }
+.fb .v .ru { color: inherit; font-weight: 600; }
+
+/* header */
+.top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 26px; }
+.kicker { font: 500 0.78rem/1.2 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+h1 { font: 800 clamp(3rem, 11vw, 5.2rem)/0.92 var(--font-display); letter-spacing: -0.025em; text-transform: uppercase; margin: 0 0 14px; text-wrap: balance; }
+.lede { max-width: 48ch; margin: 0 0 8px; }
+.lede.ru { margin-bottom: 14px; }
+.topics { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.topics li { font: 500 0.74rem/1 var(--font-mono); letter-spacing: 0.04em; border: 1px solid var(--line); background: var(--surface); padding: 7px 9px; border-radius: 3px; }
+.prog { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.prog h2 { font: 800 0.95rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 12px; }
+.prog h2 .ru { font-family: var(--font-body); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.bar { height: 12px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s ease; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 12px; }
+.stats div { min-width: 0; }
+.stats dt { font: 500 0.7rem/1.25 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink); }
+.stats dt .ru { display: block; text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: 0.8rem; }
+.stats dd { margin: 4px 0 0; font: 800 1.9rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.stats dd small { font-size: 0.95rem; font-weight: 700; color: var(--muted); }
+.link { background: none; border: 0; padding: 8px 0; color: var(--muted); text-decoration: underline; cursor: pointer; min-height: 40px; text-align: left; }
+
+/* tabs */
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 12px; border-bottom: 3px solid var(--ink); margin-bottom: 22px; scrollbar-width: thin; }
+.tab { flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 4px; background: var(--surface); cursor: pointer; font-weight: 700; white-space: nowrap; }
+.tab .cnt { font: 500 0.74rem/1 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.tab[aria-selected="true"] .cnt { color: var(--bg); opacity: .8; }
+
+/* panels */
+.sh { font: 800 clamp(1.6rem, 4.5vw, 2.2rem)/1.05 var(--font-display); letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
+.intro { color: var(--ink); max-width: 66ch; margin: 0 0 6px; }
+.intro.ru { color: var(--muted); margin-bottom: 20px; }
+.gh { font: 800 1.25rem/1.2 var(--font-display); margin: 30px 0 4px; text-wrap: balance; }
+.gh .ru { font-family: var(--font-body); font-weight: 600; font-size: 1rem; }
+.gintro { margin: 0 0 14px; max-width: 66ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; margin-top: 12px; }
+.why::before { font: 500 0.68rem/1 var(--font-mono); letter-spacing: 0.08em; border: 1px solid currentColor; padding: 2px 5px; border-radius: 3px; margin-right: 8px; vertical-align: 2px; opacity: .7; }
+.why.es::before { content: 'ES'; }
+.why.ru::before { content: 'RU'; }
+
+/* review cards */
+.rvlist { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.rv { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.rvtop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.stat { font: 700 0.78rem/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 8px; border-radius: 3px; }
+.stat.ok { background: var(--good-bg); color: var(--good); }
+.stat.bad { background: var(--bad-bg); color: var(--bad); }
+.stat .ru { color: inherit; text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-weight: 600; font-size: .85rem; }
+.tagc { font: 500 0.74rem/1 var(--font-mono); color: var(--muted); border: 1px solid var(--line); padding: 5px 7px; border-radius: 3px; }
+.und { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; font-weight: 700; }
+.und input { width: 20px; height: 20px; accent-color: var(--accent); }
+.cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.lab { font: 500 0.72rem/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+.lab .ru { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: .85rem; }
+.said { font-size: 1.1rem; margin: 0; }
+.rv.bad .said, .item .said { text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 2px; }
+.better { font-size: 1.1rem; margin: 0; }
+.rvwhy { margin: 0 0 6px; max-width: 74ch; }
+.rvwhy:last-child { margin-bottom: 0; }
+
+/* cheat sheet */
+.cheat { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; padding: 18px; display: grid; gap: 14px; margin-top: 8px; }
+.cheat .gh { margin: 0; }
+.cheat p { margin: 0; max-width: 72ch; }
+.cheat h4 { font: 500 0.78rem/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 6px; color: var(--muted); }
+.cheat h4 .ru { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: .9rem; }
+.tblwrap { overflow-x: auto; }
+.tbl { border-collapse: collapse; width: 100%; min-width: 440px; }
+.tbl th, .tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.tbl th { font: 500 0.74rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.tbl td.hab { font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tags li { font: 500 0.82rem/1.2 var(--font-mono); background: var(--accent-soft); border-radius: 3px; padding: 6px 8px; }
+.pairs2 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 6px 18px; }
+.pairs2 li { min-width: 0; }
+
+/* timeline */
+.tline { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.tl { flex: 1 1 150px; min-width: 0; border: 2px solid var(--line); border-radius: 4px; padding: 10px 12px; background: var(--bg); }
+.tl.first { border-color: var(--accent); background: var(--accent-soft); }
+.tl .lab { margin-bottom: 2px; }
+.tl strong { display: block; font-size: 1.05rem; }
+.tarrow { align-self: center; font: 700 1.2rem/1 var(--font-mono); color: var(--muted); }
+.cmp2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; }
+.cmp2 p { margin: 0 0 2px; }
+
+/* exercise items */
+.item { background: var(--surface); border: 2px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.item.ok { border-color: var(--good); }
+.item.bad { border-color: var(--bad); }
+.ihead { display: flex; align-items: center; gap: 10px; }
+.idx { font: 700 0.85rem/1 var(--font-mono); background: var(--ink); color: var(--bg); min-width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 3px; }
+.tries { font: 500 0.74rem/1 var(--font-mono); color: var(--muted); margin-left: auto; }
+.q, .sent { margin: 0; }
+.sent { font-size: 1.15rem; line-height: 2.1; }
+.sent.big { font-size: 1.15rem; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 8px 16px; border: 2px solid var(--ink); background: var(--surface); border-radius: 4px; cursor: pointer; font-weight: 700; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip:disabled, .opt:disabled, .tok:disabled, .mbtn:disabled { cursor: default; }
+.lines { display: flex; gap: 20px; flex-wrap: wrap; }
+.blank { border: 0; border-bottom: 2px solid var(--ink); background: transparent; border-radius: 0; text-align: center; min-width: 8.5ch; width: 12ch; padding: 4px 4px; max-width: 100%; }
+.blank.wide { flex: 1 1 130px; width: auto; min-height: 40px; }
+.full { width: 100%; border: 2px solid var(--line); background: var(--bg); border-radius: 4px; padding: 10px 12px; min-height: 44px; }
+.full:focus-visible, .blank:focus-visible { border-color: var(--accent); }
+select { min-height: 40px; border: 2px solid var(--ink); background: var(--surface); border-radius: 4px; padding: 4px 8px; margin: 0 4px; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; min-height: 48px; padding: 10px 12px; border: 2px solid var(--line); background: var(--bg); border-radius: 4px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--ink); }
+.opt .L { font: 700 0.8rem/1 var(--font-mono); background: var(--ink); color: var(--bg); min-width: 24px; height: 24px; display: inline-grid; place-items: center; border-radius: 3px; flex: 0 0 auto; margin-top: 1px; }
+.opt.good { border-color: var(--good); background: var(--good-bg); }
+.opt.bad { border-color: var(--bad); background: var(--bad-bg); }
+.zone { min-height: 56px; border-bottom: 2px solid var(--ink); display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 8px; align-items: center; }
+.zone:empty::before { content: 'Toca las palabras en orden · Нажимайте слова по порядку'; color: var(--muted); font-style: italic; }
+.bank { display: flex; flex-wrap: wrap; gap: 6px; }
+.tok { min-height: 44px; padding: 6px 12px; border: 2px solid var(--line); background: var(--bg); border-radius: 4px; cursor: pointer; font-weight: 700; }
+.tok.placed { background: var(--accent-soft); border-color: var(--accent); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { min-height: 44px; padding: 8px 18px; border-radius: 4px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); font-weight: 700; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn:hover { filter: brightness(1.15); }
+.fb { border-radius: 6px; padding: 12px 14px; background: var(--bad-bg); }
+.fb.ok { background: var(--good-bg); }
+.fb .v { font-weight: 800; }
+.fb .v.ok { color: var(--good); }
+.fb .v.bad { color: var(--bad); }
+.fb p { margin: 8px 0 0; }
+.fb .ans { font-size: 1.05rem; }
+.msg { margin: 0; color: var(--bad); font-weight: 700; }
+
+/* matching */
+.mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-top: 12px; }
+.mcol { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mbtn { min-height: 48px; padding: 10px 12px; border: 2px solid var(--ink); background: var(--surface); border-radius: 4px; cursor: pointer; text-align: left; font-weight: 700; }
+.mbtn .mru { display: block; font-weight: 400; font-size: .92rem; opacity: .85; }
+.mbtn.sel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.mbtn.ok { border-color: var(--good); background: var(--good-bg); color: var(--ink); }
+.mbtn.bad { border-color: var(--bad); background: var(--bad-bg); }
+.pairs { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pairs li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.pairs .ex { display: block; font-style: italic; }
+.pairs .exru { display: block; color: var(--muted); }
+
+/* writing */
+.wbox { display: grid; gap: 16px; margin-top: 12px; }
+textarea { width: 100%; min-height: 190px; resize: vertical; border: 2px solid var(--line); background: var(--surface); border-radius: 4px; padding: 12px; line-height: 1.6; }
+textarea:focus-visible { border-color: var(--accent); }
+.prompts { margin: 0; padding-left: 1.2em; }
+.chk { display: flex; flex-direction: column; gap: 4px; }
+.chk label { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; cursor: pointer; }
+.chk input { width: 20px; height: 20px; accent-color: var(--accent); margin-top: 2px; flex: 0 0 auto; }
+
+@media (max-width: 760px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .cmp { grid-template-columns: minmax(0, 1fr); }
+  .und { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="kicker">Español · Испанский · Unidad 19 · 21 / 10 / 2026</p>
+      <h1>Repaso</h1>
+      <p class="lede">Tu primer día en el trabajo nuevo, el vocabulario del trabajo y el pretérito pluscuamperfecto. Mira tus frases corregidas, practica y comprueba cómo avanzas.</p>
+      <p class="lede ru" lang="ru">Ваш первый день на новой работе, рабочая лексика и pretérito pluscuamperfecto. Посмотрите исправленные фразы, потренируйтесь и следите за прогрессом.</p>
+      <ul class="topics">
+        <li>Pluscuamperfecto</li><li>Hoy ha sido · ayer fue</li><li>Tildes</li><li>Preposiciones</li><li>Trabajo y horarios</li><li>Salario</li>
+      </ul>
+    </div>
+    <section class="prog" aria-labelledby="progh">
+      <h2 id="progh">Tu progreso <span class="ru" lang="ru">· Ваш прогресс</span></h2>
+      <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-label="Ejercicios acertados"><span id="barfill"></span></div>
+      <dl class="stats">
+        <div><dt>Acertados <span class="ru" lang="ru">Верно</span></dt><dd><span id="s-ok">0</span><small id="s-tot"></small></dd></div>
+        <div><dt>A la primera <span class="ru" lang="ru">С первого раза</span></dt><dd id="s-first">0</dd></div>
+        <div><dt>Intentados <span class="ru" lang="ru">Попыток</span></dt><dd id="s-done">0</dd></div>
+      </dl>
+      <button class="link" id="reset" type="button" data-act="reset">Empezar de nuevo · Начать заново</button>
+    </section>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones del repaso"></nav>
+  <main id="panel" role="tabpanel"></main>
+  <p><button class="link" type="button" id="privacy">Privacidad · Конфиденциальность</button></p>
+</div>
+
+<script src="tracker.js"></script>
+<script>
+(function () {
+  var KEY = 'repaso-21-octubre-2026-v1';
+  var S = { q: {}, und: {}, chk: {}, txt: '', tab: 'frases' };
+  try { var raw = localStorage.getItem(KEY); if (raw) { S = Object.assign(S, JSON.parse(raw)); } } catch (e) {}
+  S.q = S.q || {}; S.und = S.und || {}; S.chk = S.chk || {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var T = {};
+
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var n1 = function (s) { return String(s).toLowerCase().replace(/[¿?¡!.,;:"“”()]/g, '').replace(/\s+/g, ' ').trim(); };
+  var n2 = function (s) { return n1(s).normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  function W(es, ru) { return { es: es, ru: ru }; }
+  function bi(es, ru) { return esc(es) + ' <span class="ru" lang="ru">· ' + esc(ru) + '</span>'; }
+  function biw(o) { return bi(o.es, o.ru); }
+
+  var N = {
+    accent: W('Correcto. Revisa los acentos.', 'Верно. Проверьте знаки ударения.'),
+    verbs: W('Mira qué dos verbos son irregulares.', 'Проверьте, какие два глагола неправильные.'),
+    parts: W('Los verbos están bien. Revisa cómo escribes los participios.', 'Глаголы выбраны верно. Проверьте написание причастий.')
+  };
+  var M = {
+    two: W('Marca exactamente dos verbos.', 'Отметьте ровно два глагола.'),
+    two2: W('Escribe los dos participios.', 'Впишите оба причастия.'),
+    ans: W('Escribe tu respuesta primero.', 'Сначала напишите ответ.'),
+    sel: W('Elige una opción en cada hueco.', 'Выберите вариант в каждом пропуске.'),
+    all: W('Usa todas las palabras.', 'Используйте все слова.')
+  };
+
+  function matchVar(u, vs, strict) {
+    var a = n1(u), b = n2(u), acc = false;
+    for (var i = 0; i < vs.length; i++) {
+      if (n1(vs[i]) === a) return { ok: true };
+      if (n2(vs[i]) === b) acc = true;
+    }
+    if (acc && !strict) return { ok: true, note: N.accent };
+    return { ok: false };
+  }
+
+  /* ---------- CONTENT ---------- */
+  var REVIEW = [
+    { id: 'br1', v: 'bad', tag: 'estructura', said: 'Hecho el primer día y yo he escrito los documentos.', fix: 'En mi primer día he escrito los documentos.',
+      why: W('«Hecho» es un participio y no puede estar solo: necesita «he» (he hecho). Aquí no hace falta: «En mi primer día he escrito…». Tampoco hace falta «yo»: «he escrito» ya dice quién.',
+             '«Hecho» — причастие, и оно не может стоять само по себе: нужно «he» (he hecho). Здесь оно не нужно: «En mi primer día he escrito…». «Yo» тоже не нужно: «he escrito» уже показывает лицо.') },
+    { id: 'br2', v: 'bad', tag: 'ortografía', said: 'He escrito los contractos laborales.', fix: 'He escrito los contratos laborales.',
+      why: W('Se escribe «contrato», con una sola «c». «Laboral» es el adjetivo de «trabajo»: «contratos laborales», «horario laboral», «condiciones laborales».',
+             'Пишется «contrato», с одной «c». «Laboral» — прилагательное от «trabajo»: «contratos laborales» (трудовые договоры), «horario laboral» (рабочий график), «condiciones laborales» (условия труда).') },
+    { id: 'br3', v: 'bad', tag: 'ser / estar', said: 'Mi primer día estuve, ha sido hoy.', fix: 'Hoy ha sido mi primer día.',
+      why: W('Para decir qué es algo («mi primer día») se usa «ser», no «estar». «Hoy» todavía no ha terminado: pretérito perfecto, «ha sido». El sujeto es «hoy», por eso «ha», no «he».',
+             'Чтобы сказать, что это такое («мой первый день»), используется «ser», а не «estar». «Hoy» ещё не закончилось: pretérito perfecto, «ha sido». Подлежащее — «hoy», поэтому «ha», а не «he».') },
+    { id: 'br4', v: 'bad', tag: 'vocabulario', said: 'Estos lugares son casas de cultura.', fix: 'Estos lugares son centros cívicos.',
+      why: W('En un barrio, el sitio donde la gente aprende a bailar, pintar o tocar la guitarra se llama «centro cívico» (o «centro cultural»). «Casa de cultura» también existe, pero «centro cívico» es lo más natural. «Cultura» es la cultura en general, no el edificio.',
+             'В районе место, где люди учатся танцевать, рисовать или играть на гитаре, называется «centro cívico» (или «centro cultural»). «Casa de cultura» тоже существует, но «centro cívico» звучит естественнее. «Cultura» — это культура вообще, а не здание.') },
+    { id: 'br5', v: 'bad', tag: 'vocabulario', said: 'Me conocí a otros trabajadores.', fix: 'Conocí a otros compañeros.',
+      why: W('«Conocer» no es reflexivo aquí: «conocí», no «me conocí» (eso sería «me conocí a mí misma»). Con personas va la «a» personal: «conocí a». Las personas con quienes trabajas son tus «compañeros»; «trabajadores» es la gente que trabaja en general. Mañana dirás: «ayer conocí a otros compañeros».',
+             '«Conocer» здесь не возвратный глагол: «conocí», а не «me conocí» («me conocí» значило бы «я познакомилась сама с собой»). С людьми нужен личный предлог «a»: «conocí a». Люди, с которыми вы работаете, — это «compañeros» (коллеги); «trabajadores» — работники вообще. Завтра вы скажете: «ayer conocí a otros compañeros».') },
+    { id: 'br6', v: 'bad', tag: 'vocabulario', said: 'Mi compañera está cerca de mi habitación.', fix: 'Mi compañera está cerca de mi despacho.',
+      why: W('«Habitación» es una habitación de una casa o de un hotel. El lugar donde trabajas, tu oficina o tu cuarto de trabajo, es el «despacho». Se escribe y se pronuncia con «e»: des-PA-cho (como «gazpacho»).',
+             '«Habitación» — комната дома или в отеле. Место, где вы работаете, ваш кабинет, — это «despacho». Пишется и произносится с «e»: des-PA-cho (как «gazpacho»).') },
+    { id: 'br7', v: 'ok', tag: 'vocabulario', said: 'Ella es mi compañera del trabajo anterior.', fix: '',
+      why: W('Correcto. «Anterior» va después del sustantivo: «el trabajo anterior», «el salario anterior». «Del» = de + el.',
+             'Верно. «Anterior» стоит после существительного: «el trabajo anterior», «el salario anterior». «Del» = de + el.') },
+    { id: 'br8', v: 'bad', tag: 'pronombres', said: 'Si necesito, yo puedo venir más tarde.', fix: 'Si lo necesito, puedo venir más tarde.',
+      why: W('«Necesitar» pide un objeto: «si lo necesito» («lo» = eso, venir más tarde). Sin «lo» la frase queda incompleta. «Yo» sobra: «puedo» ya dice quién.',
+             '«Necesitar» требует дополнения: «si lo necesito» («lo» = это, то есть прийти позже). Без «lo» фраза неполная. «Yo» лишнее: «puedo» уже показывает лицо.') },
+    { id: 'br9', v: 'bad', tag: 'género', said: 'A veces trabajamos los domingos o los tardes.', fix: 'A veces trabajamos los domingos o por las tardes.',
+      why: W('«Tarde» es femenino: «la tarde», «las tardes» (no «los tardes»). «Por las tardes» = habitualmente, en las tardes. «Por la tarde» se usa para un momento concreto o en general.',
+             '«Tarde» — женского рода: «la tarde», «las tardes» (не «los tardes»). «Por las tardes» = обычно, по вечерам (после обеда). «Por la tarde» — днём/вечером вообще или в конкретный день.') },
+    { id: 'br10', v: 'ok', tag: 'vocabulario', said: 'Tengo flexibilidad laboral.', fix: '',
+      why: W('Correcto. Es una buena frase para decir que puedes cambiar un poco tu horario. «Flexibilidad» termina en -dad (como «ciudad»): es femenino.',
+             'Верно. Хорошая фраза, чтобы сказать, что вы можете немного менять график. «Flexibilidad» оканчивается на -dad (как «ciudad»): женский род.') },
+    { id: 'br11', v: 'ok', tag: 'vocabulario', said: 'Trabajo en festivos.', fix: '',
+      why: W('Correcto. «Trabajo los días festivos» y «trabajo en festivos» están bien. «En festivos» subraya que trabajas precisamente esos días (Navidad, Año Nuevo…); «los días festivos» solo constata el hecho. «Festivo» no es «fiesta».',
+             'Верно. И «trabajo los días festivos», и «trabajo en festivos» правильны. «En festivos» подчёркивает, что вы работаете именно в эти дни (Рождество, Новый год…); «los días festivos» просто констатирует факт. «Festivo» — это не «fiesta» (вечеринка).') },
+    { id: 'br12', v: 'ok', tag: 'comparación', said: 'Mi salario es más alto que el salario anterior.', fix: '',
+      why: W('Correcto. También puedes decir «que mi salario anterior». «Anterior» no cambia por género: «el salario anterior», «la empresa anterior».',
+             'Верно. Можно сказать и «que mi salario anterior». «Anterior» не меняется по роду: «el salario anterior», «la empresa anterior».') },
+    { id: 'br13', v: 'ok', tag: 'comparación', said: 'Mis condiciones laborales son mejores que en mi trabajo anterior.', fix: '',
+      why: W('Correcto. «Mejores» es el comparativo de «buenas». Con «que en…» comparas con un lugar o un momento: «que en mi trabajo anterior».',
+             'Верно. «Mejores» — сравнительная степень от «buenas». С «que en…» вы сравниваете с местом или периодом: «que en mi trabajo anterior».') },
+    { id: 'br14', v: 'ok', tag: 'vocabulario', said: 'Cobro más que antes.', fix: '',
+      why: W('Correcto. «Cobrar» es recibir dinero por tu trabajo («¿cuándo cobras?»). No es «pagar» (dar dinero). «Que antes» compara con el pasado.',
+             'Верно. «Cobrar» — получать деньги за работу («¿cuándo cobras?» — когда тебе платят?). Это не «pagar» (давать деньги). «Que antes» сравнивает с прошлым.') },
+    { id: 'br15', v: 'ok', tag: 'pretérito', said: 'Ayer fue mi último día.', fix: '',
+      why: W('Correcto. «Ayer» ya terminó: pretérito indefinido, «fue». Compara: «hoy ha sido» (perfecto) y «ayer fue» (indefinido).',
+             'Верно. «Ayer» уже закончилось: pretérito indefinido, «fue». Сравните: «hoy ha sido» (perfecto) и «ayer fue» (indefinido).') },
+    { id: 'br16', v: 'ok', tag: 'pluscuamperfecto', said: 'Cuando me llamaron, ya había encontrado el trabajo.', fix: '',
+      why: W('Correcto. Primero encontré el trabajo («había encontrado»), después me llamaron («llamaron»). La acción anterior va en pluscuamperfecto.',
+             'Верно. Сначала я нашла работу («había encontrado»), потом мне позвонили («llamaron»). Предшествующее действие — в pluscuamperfecto.') },
+    { id: 'br17', v: 'bad', tag: 'tilde', said: 'Habíamos leido el horario.', fix: 'Habíamos leído el horario.',
+      why: W('«Leído» lleva tilde: le-í-do. La «i» fuerte va junto a «e» (hiato) y el hiato se marca con tilde: leído, creído, oído, reído. Tampoco olvides la tilde de «había», «habíamos».',
+             '«Leído» пишется с ударением: le-í-do. Ударная «i» стоит рядом с «e» (hiato — зияние), и оно обозначается знаком ударения: leído, creído, oído, reído. И не забывайте ударение в «había», «habíamos».') },
+    { id: 'br18', v: 'ok', tag: 'pluscuamperfecto', said: 'Yo ya había hecho la maleta.', fix: '',
+      why: W('Correcto. «Hacer la maleta» = meter la ropa y las cosas en la maleta. «Hacer» → «hecho» (participio irregular), también en pluscuamperfecto.',
+             'Верно. «Hacer la maleta» = собрать чемодан. «Hacer» → «hecho» (неправильное причастие), и в pluscuamperfecto тоже.') },
+    { id: 'br19', v: 'ok', tag: 'pluscuamperfecto', said: 'No tuve que echar gasolina, porque mi hermana había pagado el depósito.', fix: '',
+      why: W('Correcto. «Echar gasolina» = llenar el depósito del coche. Primero pagó ella («había pagado»), después yo no tuve que echarla («tuve»).',
+             'Верно. «Echar gasolina» = заправить машину бензином. Сначала заплатила она («había pagado»), потом мне уже не пришлось заправляться («tuve»).') }
+  ];
+
+  /* --- pretérito pluscuamperfecto --- */
+  var QCLOZE = [
+    { s: 'Llegué a la estación cinco minutos tarde, pero el tren todavía no ___ (salir).', model: 'había salido', variants: ['había salido'],
+      why: W('Primero va el momento de referencia (mi llegada) y el tren aún no se había ido. Acción anterior a ese momento: «había» + «salido».', 'Сначала идёт момент отсчёта (мой приход), и поезд ещё не ушёл. Действие, относящееся к «до» этого момента: «había» + «salido».') },
+    { s: 'Cuando me llamó Alejandro a las siete, yo ya ___ (hacer) la maleta.', model: 'había hecho', variants: ['había hecho'],
+      why: W('Hice la maleta antes de la llamada. «Hacer» → «hecho» (irregular).', 'Я собрала чемодан раньше звонка. «Hacer» → «hecho» (неправильное).') },
+    { s: 'No tuve que echar gasolina porque mi hermana ya ___ (pagar) el depósito.', model: 'había pagado', variants: ['había pagado'],
+      why: W('Pagar fue antes. «Pagar» → «pagado».', 'Оплата была раньше. «Pagar» → «pagado».') },
+    { s: 'Quise comprarle un recuerdo a mi abuelo, pero ya me ___ (quedar) sin dinero.', model: 'había quedado', variants: ['había quedado'],
+      why: W('Antes de querer comprarlo, ya me había quedado sin dinero. «Quedarse sin dinero» = no tener más dinero. El pronombre «me» va antes de «había».', 'Ещё до того как я захотела купить подарок, у меня уже не осталось денег. «Quedarse sin dinero» = остаться без денег. Местоимение «me» стоит перед «había».') },
+    { s: 'No fue necesario confirmar el horario del autobús porque nosotros lo ___ (leer) antes.', model: 'habíamos leído', variants: ['habíamos leído'], strict: true,
+      why: W('«Nosotros» → «habíamos». «Leer» → «leído», con tilde en la «í» (le-í-do). Aquí la tilde cuenta.', '«Nosotros» → «habíamos». «Leer» → «leído», с ударением на «í» (le-í-do). Здесь ударение обязательно.') },
+    { s: 'No pudimos cenar en ningún restaurante porque ya ___ (cerrar).', model: 'habían cerrado', variants: ['habían cerrado'],
+      why: W('Sujeto: los restaurantes → «habían». «Cerrar» → «cerrado». Cerraron antes de que llegáramos.', 'Подлежащее — рестораны → «habían». «Cerrar» → «cerrado». Они закрылись до нашего прихода.') },
+    { s: 'Decidimos volver a Guatemala porque ya ___ (estar, nosotros) allí el año anterior.', model: 'habíamos estado', variants: ['habíamos estado'],
+      why: W('Estar allí fue antes de decidir: «habíamos estado».', 'Быть там было раньше, чем мы решили: «habíamos estado».') },
+    { s: 'Mi viaje fue especial: jamás ___ (viajar, yo) sola por Sudamérica.', model: 'había viajado', variants: ['había viajado'],
+      why: W('«Jamás» (= nunca) con pluscuamperfecto: «hasta ese viaje, nunca había viajado».', '«Jamás» (= никогда) с pluscuamperfecto: «до той поездки я никогда не ездила».') },
+    { s: 'Antes del viaje, nosotros ___ (ver) información en un blog de viajes.', model: 'habíamos visto', variants: ['habíamos visto'],
+      why: W('«Ver» → «visto» (irregular).', '«Ver» → «visto» (неправильное).') },
+    { s: 'Cuando llegó el lunes, tú ya ___ (dejar) el trabajo anterior.', model: 'habías dejado', variants: ['habías dejado'],
+      why: W('«Tú» → «habías». «Dejar» → «dejado».', '«Tú» → «habías». «Dejar» → «dejado».') },
+    { s: 'Cuando llegaron los invitados, tú ya ___ (cocinar) la sopa.', model: 'habías cocinado', variants: ['habías cocinado'],
+      why: W('«Tú» → «habías». «Cocinar» → «cocinado».', '«Tú» → «habías». «Cocinar» → «cocinado».') },
+    { s: 'Suspendí el examen porque no ___ (repasar, yo).', model: 'había repasado', variants: ['había repasado'],
+      why: W('Repasar iba antes del examen: «no había repasado».', 'Повторять нужно было до экзамена: «no había repasado».') },
+    { s: 'Cuando yo llegué, mi jefa ya ___ (firmar) el contrato.', model: 'había firmado', variants: ['había firmado'],
+      why: W('Firmar fue antes de mi llegada: «había firmado».', 'Подписание было раньше моего прихода: «había firmado».') }
+  ];
+  QCLOZE.forEach(function (c, i) { c.id = 'bqz' + (i + 1); c.kind = 'type'; c.cloze = true; c.strict = c.strict === true; });
+
+  var QCHOICE = [
+    { s: 'Cuando llegué a la estación, el tren ya ___.', o: ['salió', 'había salido', 'ha salido'], c: 1,
+      why: W('El tren salió antes de mi llegada: acción anterior → pluscuamperfecto.', 'Поезд ушёл раньше моего прихода: предшествующее действие → pluscuamperfecto.') },
+    { s: 'Hoy ___ mi primer día en el trabajo nuevo.', o: ['había sido', 'ha sido', 'fue'], c: 1,
+      why: W('«Hoy» no ha terminado y no hay otro momento pasado de referencia: pretérito perfecto, «ha sido».', '«Hoy» ещё не закончилось, и другого момента в прошлом для сравнения нет: pretérito perfecto, «ha sido».') },
+    { s: 'Ayer ___ mi último día en el otro trabajo.', o: ['ha sido', 'fue', 'había sido'], c: 1,
+      why: W('«Ayer» ya terminó: pretérito indefinido, «fue».', '«Ayer» уже закончилось: pretérito indefinido, «fue».') },
+    { s: 'Cuando me llamaron, ya ___ otro trabajo.', o: ['había encontrado', 'encontré', 'he encontrado'], c: 0,
+      why: W('Dos acciones pasadas: encontrar el trabajo (primero) y la llamada (después). La primera → pluscuamperfecto.', 'Два прошедших действия: найти работу (сначала) и звонок (потом). Первое → pluscuamperfecto.') },
+    { s: 'Quise comprar un recuerdo, pero ya ___ sin dinero.', o: ['me quedé', 'me había quedado', 'me quedaba'], c: 1,
+      why: W('Antes de querer comprar, ya me había quedado sin dinero: acción anterior.', 'Ещё до того как я захотела купить, у меня уже закончились деньги: предшествующее действие.') },
+    { s: 'No pudimos cenar porque los restaurantes ya ___.', o: ['cerraron', 'habían cerrado', 'cerraban'], c: 1,
+      why: W('Cerraron antes de que llegáramos: «habían cerrado».', 'Они закрылись до нашего прихода: «habían cerrado».') },
+    { s: 'Nunca ___ surf hasta ese verano.', o: ['había practicado', 'he practicado', 'practiqué'], c: 0,
+      why: W('«Hasta ese verano» mira hacia atrás desde un momento del pasado: pluscuamperfecto.', '«Hasta ese verano» («до того лета») смотрит назад из момента в прошлом: pluscuamperfecto.') },
+    { s: 'Mi jefa me dijo que ya ___ el contrato.', o: ['firma', 'había firmado', 'ha firmado'], c: 1,
+      why: W('Después de «dijo que» (pasado), una acción anterior: «había firmado».', 'После «dijo que» (прошедшее) предшествующее действие: «había firmado».') },
+    { s: 'En mi trabajo anterior ___ estas tareas todos los días.', o: ['hacía', 'había hecho', 'he hecho'], c: 0,
+      why: W('Una costumbre en el pasado → imperfecto: «hacía». No es «antes de otra acción», por eso no usamos pluscuamperfecto.', 'Привычное действие в прошлом → imperfecto: «hacía». Это не действие «до другого действия», поэтому pluscuamperfecto не нужен.') }
+  ];
+  QCHOICE.forEach(function (c, i) { c.id = 'bqc' + (i + 1); c.kind = 'choice'; });
+
+  var QSEL = [
+    { s: 'Yo ya {} {} la maleta cuando llegó el taxi.', opts: [['había', 'habías', 'habían'], ['hecho', 'hacido', 'hecha']], ans: ['había', 'hecho'],
+      why: W('«Yo» → «había». «Hacer» → «hecho» (no «hacido»).', '«Yo» → «había». «Hacer» → «hecho» (не «hacido»).') },
+    { s: 'Nosotros no {} {} el horario.', opts: [['habíamos', 'habíais', 'habían'], ['leído', 'leer', 'leída']], ans: ['habíamos', 'leído'],
+      why: W('«Nosotros» → «habíamos». «Leer» → «leído».', '«Nosotros» → «habíamos». «Leer» → «leído».') },
+    { s: 'Ellos ya {} {} el restaurante.', opts: [['habían', 'había', 'habíamos'], ['cerrado', 'cerrada', 'cerrar']], ans: ['habían', 'cerrado'],
+      why: W('«Ellos» → «habían». El participio no cambia: «cerrado».', '«Ellos» → «habían». Причастие не меняется: «cerrado».') },
+    { s: 'Tú ya {} {} la sopa.', opts: [['habías', 'había', 'has'], ['preparado', 'preparada', 'preparar']], ans: ['habías', 'preparado'],
+      why: W('«Tú» → «habías». «Preparar» → «preparado».', '«Tú» → «habías». «Preparar» → «preparado».') },
+    { s: 'Mi hermana ya {} {} el depósito.', opts: [['había', 'habían', 'habías'], ['pagado', 'pagada', 'pagar']], ans: ['había', 'pagado'],
+      why: W('«Mi hermana» = ella → «había». El participio no cambia por género: «pagado».', '«Mi hermana» = она → «había». Причастие не меняется по роду: «pagado».') },
+    { s: 'Vosotros ya {} {} el contrato.', opts: [['habíais', 'habíamos', 'habían'], ['puesto', 'ponido', 'puesta']], ans: ['habíais', 'puesto'],
+      why: W('«Vosotros» → «habíais». «Poner» → «puesto» (irregular).', '«Vosotros» → «habíais». «Poner» → «puesto» (неправильное).') }
+  ];
+  QSEL.forEach(function (c, i) { c.id = 'bqs' + (i + 1); c.kind = 'sel'; });
+
+  var QORDER = [
+    { tokens: ['otro', 'trabajo', 'Cuando', 'me', 'ya', 'llamaron', 'había', 'encontrado'],
+      accept: ['Cuando me llamaron ya había encontrado otro trabajo', 'Ya había encontrado otro trabajo cuando me llamaron'],
+      why: W('«Había» y el participio van juntos: «había encontrado». «Ya» va antes de «había».', '«Había» и причастие стоят вместе: «había encontrado». «Ya» ставится перед «había».') },
+    { tokens: ['llegué', 'contrato', 'Mi', 'ya', 'jefa', 'cuando', 'había', 'el', 'firmado'],
+      accept: ['Mi jefa ya había firmado el contrato cuando llegué', 'Cuando llegué mi jefa ya había firmado el contrato'],
+      why: W('Sujeto, «ya», «había» + participio, objeto, y al final «cuando llegué».', 'Подлежащее, «ya», «había» + причастие, дополнение, а в конце «cuando llegué».') },
+    { tokens: ['surf', 'Nunca', 'antes', 'había', 'practicado'],
+      accept: ['Nunca había practicado surf antes', 'Antes nunca había practicado surf'],
+      why: W('«Nunca» va antes de «había»: «nunca había practicado».', '«Nunca» стоит перед «había»: «nunca había practicado».') },
+    { tokens: ['repasado', 'lección', 'había', 'No', 'la'],
+      accept: ['No había repasado la lección'],
+      why: W('«No» va antes de «había»: «no había repasado».', '«No» стоит перед «había»: «no había repasado».') }
+  ];
+  QORDER.forEach(function (o, i) { o.id = 'bqo' + (i + 1); o.kind = 'order'; });
+
+  var QRU = [
+    { s: 'Когда мне позвонили, я уже нашла работу.', lang: 'ru', o: ['Cuando me llamaron, ya había encontrado el trabajo.', 'Cuando me llamaron, ya he encontrado el trabajo.', 'Cuando me llamaron, ya encontraba el trabajo.'], c: 0,
+      why: W('Encontrar el trabajo fue antes de la llamada: «había encontrado».', 'Найти работу — раньше звонка: «había encontrado».') },
+    { s: 'Я пришла, а начальница уже подписала контракт.', lang: 'ru', o: ['Llegué y mi jefa ya había firmado el contrato.', 'Llegué y mi jefa ya firmaba el contrato.', 'Llegué y mi jefa ya ha firmado el contrato.'], c: 0,
+      why: W('Firmar fue antes de llegar yo: «ya había firmado».', 'Подписание было раньше моего прихода: «ya había firmado».') },
+    { s: 'До той поездки мы никогда не видели такого моря.', lang: 'ru', o: ['Nunca habíamos visto un mar así.', 'Nunca habíamos veído un mar así.', 'Nunca hemos visto un mar así.'], c: 0,
+      why: W('«Ver» → «visto» (irregular). «Antes de ese viaje» pide pluscuamperfecto.', '«Ver» → «visto» (неправильное). «До той поездки» требует pluscuamperfecto.') },
+    { s: 'Мы не смогли поужинать, потому что рестораны уже закрылись.', lang: 'ru', o: ['No pudimos cenar porque los restaurantes ya habían cerrado.', 'No pudimos cenar porque los restaurantes ya han cerrado.', 'No pudimos cenar porque los restaurantes ya cerraban.'], c: 0,
+      why: W('Cerrar fue antes de querer cenar: «habían cerrado».', 'Закрытие было раньше, чем мы захотели поужинать: «habían cerrado».') }
+  ];
+  QRU.forEach(function (c, i) { c.id = 'bqr' + (i + 1); c.kind = 'choice'; });
+
+  var CHOICE = [
+    { s: 'Me conocí a otros compañeros.', o: ['Correcta', 'Conocí a otros compañeros.', 'Me conocí otros compañeros.'], c: 1,
+      why: W('«Conocer» no es reflexivo aquí y con personas va la «a» personal: «conocí a otros compañeros».', '«Conocer» здесь не возвратный, а перед людьми нужен личный предлог «a»: «conocí a otros compañeros».') },
+    { s: 'Mi compañera está cerca de mi habitación.', o: ['Correcta', 'Mi compañera está cerca de mi despacho.', 'Mi compañera está cerca de mi dispacho.'], c: 1,
+      why: W('En el trabajo, tu cuarto de trabajo es el «despacho» (se escribe con «e»). «Habitación» es de casa o de hotel.', 'На работе ваш рабочий кабинет — «despacho» (пишется с «e»). «Habitación» — это комната дома или в отеле.') },
+    { s: 'Si necesito, puedo venir más tarde.', o: ['Si lo necesito, puedo venir más tarde.', 'Correcta', 'Si necesito lo, puedo venir más tarde.'], c: 0,
+      why: W('«Necesitar» pide un objeto. El pronombre «lo» va antes del verbo: «si lo necesito».', '«Necesitar» требует дополнения. Местоимение «lo» стоит перед глаголом: «si lo necesito».') },
+    { s: 'A veces trabajamos los tardes.', o: ['A veces trabajamos por las tardes.', 'A veces trabajamos por los tardes.', 'Correcta'], c: 0,
+      why: W('«Tarde» es femenino: «las tardes». «Por las tardes» = habitualmente.', '«Tarde» — женского рода: «las tardes». «Por las tardes» = обычно, по вечерам.') },
+    { s: 'Trabajo los días festivos.', o: ['Correcta', 'Trabajo los días festivas.', 'Trabajo los día festivos.'], c: 0,
+      why: W('Correcto. «Día» es masculino y plural: «los días festivos». También se puede decir «trabajo en festivos».', 'Верно. «Día» — мужского рода, мн. число: «los días festivos». Можно сказать и «trabajo en festivos».') },
+    { s: 'Mi salario es más alto que el salario anterior.', o: ['Correcta', 'Mi salario es más alto que el salario anteriores.', 'Mi salario es más alto de el salario anterior.'], c: 0,
+      why: W('Correcto. Comparativo con «que». «Anterior» no cambia en singular.', 'Верно. Сравнение с «que». «Anterior» в единственном числе не меняется.') },
+    { s: 'Cobro más como antes.', o: ['Cobro más que antes.', 'Correcta', 'Cobro más de antes.'], c: 0,
+      why: W('Con «más» se compara con «que»: «más que antes».', 'С «más» сравнивают через «que»: «más que antes».') },
+    { s: 'Ayer ha sido mi último día.', o: ['Correcta', 'Ayer fue mi último día.', 'Ayer he estado mi último día.'], c: 1,
+      why: W('«Ayer» ya terminó: indefinido, «fue». El perfecto «ha sido» va con «hoy».', '«Ayer» уже закончилось: indefinido, «fue». Perfecto «ha sido» — с «hoy».') },
+    { s: 'Hoy he sido mi primer día.', o: ['Hoy ha sido mi primer día.', 'Correcta', 'Hoy he estado mi primer día.'], c: 0,
+      why: W('El sujeto es «hoy» (el día): «ha sido». Y para identificar algo se usa «ser», no «estar».', 'Подлежащее — «hoy» (день): «ha sido». А чтобы определить, что это, нужен «ser», а не «estar».') },
+    { s: 'Estas tareas ya las hacía en mi trabajo anterior.', o: ['Correcta', 'Estas tareas ya los hacía en mi trabajo anterior.', 'Estos tareas ya las hacía en mi trabajo anterior.'], c: 0,
+      why: W('Correcto. «Tareas» es femenino: «estas», «las». Imperfecto «hacía» para algo habitual.', 'Верно. «Tareas» — женского рода: «estas», «las». Imperfecto «hacía» — для привычного действия.') },
+    { s: 'Habíamos leido el horario.', o: ['Correcta', 'Habíamos leído el horario.', 'Habiamos leído el horario.'], c: 1,
+      why: W('Dos tildes: «habíamos» y «leído» (hiato í + a, e + í).', 'Два ударения: «habíamos» и «leído» (hiato).') },
+    { s: 'Mi jefa había firmado el contrato.', o: ['Correcta', 'Mi jefa había firmada el contrato.', 'Mi jefa había firmar el contrato.'], c: 0,
+      why: W('Correcto. Después de «haber» el participio no cambia: «firmado».', 'Верно. После «haber» причастие не меняется: «firmado».') }
+  ];
+  CHOICE.forEach(function (c, i) { c.id = 'bc' + (i + 1); c.kind = 'choice'; });
+
+  var FIX = [
+    { s: 'He escrito los contractos laborales.', model: 'He escrito los contratos laborales.',
+      variants: ['He escrito los contratos laborales', 'He escrito los contratos de trabajo', 'Hoy he escrito los contratos laborales'],
+      why: W('Se escribe «contratos», con una sola «c».', 'Пишется «contratos», с одной «c».') },
+    { s: 'Mi primer día estuve, ha sido hoy.', model: 'Hoy ha sido mi primer día.',
+      variants: ['Hoy ha sido mi primer día', 'Mi primer día ha sido hoy', 'Hoy ha sido mi primer día de trabajo', 'Hoy fue mi primer día'],
+      why: W('«Ser» para identificar y pretérito perfecto («ha sido») porque hoy no ha terminado. «Hoy fue» también se oye, sobre todo en América Latina.', '«Ser» — чтобы определить, что это; pretérito perfecto («ha sido»), потому что «hoy» ещё не закончилось. «Hoy fue» тоже встречается, особенно в Латинской Америке.') },
+    { s: 'Me conocí a otros trabajadores.', model: 'Conocí a otros compañeros.',
+      variants: ['Conocí a otros compañeros', 'He conocido a otros compañeros', 'Hoy conocí a otros compañeros', 'Hoy he conocido a otros compañeros', 'Conocí a otros compañeros de trabajo', 'He conocido a otros compañeros de trabajo'],
+      why: W('Quita «me» y usa «compañeros». Con «hoy» también puedes decir «he conocido».', 'Уберите «me» и используйте «compañeros». С «hoy» можно сказать и «he conocido».') },
+    { s: 'Mi compañera está cerca de mi habitación.', model: 'Mi compañera está cerca de mi despacho.',
+      variants: ['Mi compañera está cerca de mi despacho', 'Mi compañera está cerca de mi oficina'],
+      why: W('El lugar de trabajo es el «despacho» (o la «oficina»).', 'Рабочий кабинет — «despacho» (или «oficina»).') },
+    { s: 'Si necesito, yo puedo venir más tarde.', model: 'Si lo necesito, puedo venir más tarde.',
+      variants: ['Si lo necesito, puedo venir más tarde', 'Si lo necesito, yo puedo venir más tarde', 'Si lo necesito puedo venir más tarde', 'Puedo venir más tarde si lo necesito'],
+      why: W('Falta el objeto: «lo necesito».', 'Не хватает дополнения: «lo necesito».') },
+    { s: 'A veces trabajamos los domingos y los tardes.', model: 'A veces trabajamos los domingos y por las tardes.',
+      variants: ['A veces trabajamos los domingos y por las tardes', 'A veces trabajamos los domingos y por la tarde', 'A veces trabajamos los domingos o por las tardes', 'A veces trabajamos los domingos y las tardes'],
+      why: W('«Tarde» es femenino: «por las tardes».', '«Tarde» — женского рода: «por las tardes».') },
+    { s: 'Cuando me llamaron, yo ya he encontrado el trabajo.', model: 'Cuando me llamaron, yo ya había encontrado el trabajo.',
+      variants: ['Cuando me llamaron, yo ya había encontrado el trabajo', 'Cuando me llamaron, ya había encontrado el trabajo', 'Cuando me llamaron, yo ya había encontrado otro trabajo', 'Cuando me llamaron, ya había encontrado otro trabajo', 'Cuando me llamaron, yo ya había encontrado un trabajo', 'Cuando me llamaron, ya había encontrado un trabajo'],
+      why: W('La acción de encontrar es anterior a la llamada: «había encontrado», no «he encontrado».', 'Нахождение работы раньше звонка: «había encontrado», а не «he encontrado».') },
+    { s: 'Habíamos leido el horario del autobús.', model: 'Habíamos leído el horario del autobús.',
+      variants: ['Habíamos leído el horario del autobús'], strict: true,
+      why: W('Falta la tilde de «leído» (le-í-do).', 'Не хватает ударения в «leído» (le-í-do).') },
+    { s: 'Mi salario es más alto que anterior.', model: 'Mi salario es más alto que el salario anterior.',
+      variants: ['Mi salario es más alto que el salario anterior', 'Mi salario es más alto que mi salario anterior', 'Mi salario es más alto que el anterior', 'Mi salario es más alto que antes', 'Mi salario es más alto que en mi trabajo anterior'],
+      why: W('«Anterior» es un adjetivo y necesita un sustantivo: «el salario anterior» (o «mi salario anterior»).', '«Anterior» — прилагательное, и ему нужно существительное: «el salario anterior» (или «mi salario anterior»).') }
+  ];
+  FIX.forEach(function (f, i) { f.id = 'bf' + (i + 1); f.kind = 'type'; f.strict = f.strict === true; });
+
+  var CLOZE = [
+    { s: 'Hoy ___ (ser) mi primer día en el trabajo nuevo.', model: 'ha sido', variants: ['ha sido'], why: W('«Hoy» no ha terminado: pretérito perfecto. «Ha» + «sido».', '«Hoy» ещё не закончилось: pretérito perfecto. «Ha» + «sido».') },
+    { s: 'Ayer ___ (ser) mi último día en el trabajo anterior.', model: 'fue', variants: ['fue'], why: W('«Ayer» ya terminó: pretérito indefinido, «fue» (sin tilde).', '«Ayer» уже закончилось: pretérito indefinido, «fue» (без ударения).') },
+    { s: 'En mi trabajo anterior ___ (hacer, yo) estas tareas todos los días.', model: 'hacía', variants: ['hacía'], why: W('Costumbre en el pasado: imperfecto. «Hacía» lleva tilde.', 'Привычка в прошлом: imperfecto. «Hacía» пишется с ударением.') },
+    { s: 'Espero que el trabajo nuevo me ___ (gustar).', model: 'guste', variants: ['guste'], why: W('«Esperar que» + subjuntivo. En -ar: «guste».', '«Esperar que» + subjuntivo. У глаголов на -ar: «guste».') },
+    { s: 'Esta semana ___ (conocer, yo) a muchos compañeros nuevos.', model: 'he conocido', variants: ['he conocido'], why: W('«Esta semana» no ha terminado: «he» + «conocido».', '«Esta semana» ещё не закончилась: «he» + «conocido».') },
+    { s: 'Antes de empezar este trabajo, nunca ___ (vender, yo) nada.', model: 'había vendido', variants: ['había vendido'], why: W('Hasta ese momento del pasado: «nunca había vendido».', 'До того момента в прошлом: «nunca había vendido».') },
+    { s: 'Ayer ___ (escribir, yo) un contrato laboral.', model: 'escribí', variants: ['escribí'], why: W('«Ayer» → indefinido. «Yo escribí» lleva tilde en la «í»; sin tilde («escribi») no es correcto.', '«Ayer» → indefinido. «Yo escribí» пишется с ударением на «í»; без ударения («escribi») неверно.') },
+    { s: '¿Cuándo ___ (cobrar, tú)?', model: 'cobras', variants: ['cobras'], why: W('«Tú» + -ar → «-as»: «cobras». «Cobrar» = recibir tu sueldo.', '«Tú» + -ar → «-as»: «cobras». «Cobrar» = получать зарплату.') },
+    { s: 'Mis condiciones laborales ___ (ser) mejores que antes.', model: 'son', variants: ['son'], why: W('Sujeto plural («condiciones»): «son».', 'Подлежащее во мн. числе («condiciones»): «son».') },
+    { s: 'Nosotros ya ___ (leer) el correo antes de la reunión.', model: 'habíamos leído', variants: ['habíamos leído'], why: W('«Nosotros» → «habíamos». «Leer» → «leído» (tilde).', '«Nosotros» → «habíamos». «Leer» → «leído» (с ударением).') },
+    { s: 'Me ___ (pagar, ellos) la gasolina del viaje.', model: 'pagan', variants: ['pagan'], why: W('La forma de «ellos» en -ar termina en «-an»: «pagan».', 'Форма «ellos» у глаголов на -ar оканчивается на «-an»: «pagan».') },
+    { s: 'Vosotros ya ___ (cerrar) la oficina cuando llegué.', model: 'habíais cerrado', variants: ['habíais cerrado'], why: W('«Vosotros» → «habíais». «Cerrar» → «cerrado».', '«Vosotros» → «habíais». «Cerrar» → «cerrado».') }
+  ];
+  CLOZE.forEach(function (c, i) { c.id = 'bz' + (i + 1); c.kind = 'type'; c.cloze = true; c.strict = true; });
+
+  var SEL = [
+    { s: 'Trabajo de lunes {} viernes.', opts: [['a', 'hasta', 'en', 'de']], ans: ['a'], why: W('El par es «de lunes a viernes». (Con «desde» va «hasta».)', 'Пара: «de lunes a viernes». (С «desde» идёт «hasta».)') },
+    { s: 'A veces trabajamos {} las tardes.', opts: [['por', 'en', 'de', 'a']], ans: ['por'], why: W('«Por las tardes» = habitualmente, en las tardes.', '«Por las tardes» = обычно, по вечерам.') },
+    { s: 'Trabajo {} festivos.', opts: [['en', 'por', 'a', 'de']], ans: ['en'], why: W('«Trabajo en festivos» = trabajo precisamente en esos días.', '«Trabajo en festivos» = работаю именно в эти дни.') },
+    { s: 'Mi compañera está cerca {} mi despacho.', opts: [['de', 'a', 'en', 'por']], ans: ['de'], why: W('«Cerca de» + lugar.', '«Cerca de» + место.') },
+    { s: 'Hablé {} la directora.', opts: [['con', 'a', 'de', 'en']], ans: ['con'], why: W('«Hablar con alguien» = tener una conversación.', '«Hablar con alguien» = разговаривать с кем-то.') },
+    { s: 'Conocí {} otros compañeros.', opts: [['a', 'de', 'con', 'en']], ans: ['a'], why: W('La «a» personal: se pone antes de una persona que es el objeto directo.', 'Личное «a»: ставится перед одушевлённым прямым дополнением (человеком).') },
+    { s: 'Me encargo {} la página web.', opts: [['de', 'a', 'en', 'por']], ans: ['de'], why: W('«Encargarse de» = ser responsable de.', '«Encargarse de» = отвечать за, заниматься.') },
+    { s: 'Mi salario es más alto {} el salario anterior.', opts: [['que', 'de', 'como', 'a']], ans: ['que'], why: W('Con «más» se compara con «que».', 'С «más» сравнивают через «que».') },
+    { s: 'Cobro más {} antes.', opts: [['que', 'de', 'como', 'a']], ans: ['que'], why: W('«Más que antes».', '«Más que antes» — больше, чем раньше.') },
+    { s: 'Soy responsable {} mantenimiento de la web.', opts: [['del', 'de la', 'de el', 'al']], ans: ['del'], why: W('«Mantenimiento» es masculino y «de + el» se contrae en «del».', '«Mantenimiento» — мужского рода, «de + el» превращается в «del».') }
+  ];
+  SEL.forEach(function (c, i) { c.id = 'bs' + (i + 1); c.kind = 'sel'; });
+
+  var ORDER = [
+    { tokens: ['primer', 'Hoy', 'nuevo', 'en', 'ha', 'día', 'trabajo', 'mi', 'sido', 'el'], accept: ['Hoy ha sido mi primer día en el trabajo nuevo'],
+      why: W('«Ha sido» es el pretérito perfecto de «ser». «Primer» va antes de «día».', '«Ha sido» — pretérito perfecto от «ser». «Primer» стоит перед «día».') },
+    { tokens: ['tarde', 'Si', 'puedo', 'lo', 'venir', 'necesito', 'más'], accept: ['Si lo necesito puedo venir más tarde', 'Puedo venir más tarde si lo necesito'],
+      why: W('El pronombre «lo» va antes del verbo: «si lo necesito».', 'Местоимение «lo» стоит перед глаголом: «si lo necesito».') },
+    { tokens: ['es', 'cinco', 'Mi', 'a', 'laboral', 'de', 'nueve', 'horario'], accept: ['Mi horario laboral es de nueve a cinco'],
+      why: W('«De … a …» para las horas: «de nueve a cinco».', '«De … a …» для часов: «de nueve a cinco».') },
+    { tokens: ['más', 'Cobro', 'trabajo', 'en', 'que', 'anterior', 'mi'], accept: ['Cobro más que en mi trabajo anterior'],
+      why: W('«Más que» compara; «en mi trabajo anterior» es el lugar de comparación.', '«Más que» сравнивает; «en mi trabajo anterior» — место для сравнения.') },
+    { tokens: ['de', 'compañeros', 'Conocí', 'otros', 'trabajo', 'a'], accept: ['Conocí a otros compañeros de trabajo'],
+      why: W('«Conocí a» + personas.', '«Conocí a» + люди.') },
+    { tokens: ['organizar', 'mi', 'La', 'de', 'la', 'parte', 'a', 'tiempo', 'mayor', 'dedico', 'eventos'], accept: ['La mayor parte de mi tiempo la dedico a organizar eventos'],
+      why: W('«La mayor parte de mi tiempo» + «la dedico a» + infinitivo. El pronombre «la» repite «la mayor parte».', '«La mayor parte de mi tiempo» + «la dedico a» + инфинитив. Местоимение «la» повторяет «la mayor parte».') }
+  ];
+  ORDER.forEach(function (o, i) { o.id = 'bo' + (i + 1); o.kind = 'order'; });
+  QORDER.concat(ORDER).forEach(function (o) {
+    var used = {}; o.sol = [];
+    o.accept[0].split(' ').forEach(function (w) {
+      for (var k = 0; k < o.tokens.length; k++) { if (!used[k] && o.tokens[k] === w) { used[k] = 1; o.sol.push(k); break; } }
+    });
+  });
+
+  var MATCH = [
+    { id: 'bm1', term: 'el compañero', def: 'persona con quien trabajas', ru: 'коллега', ex: 'Mis compañeros son muy agradables.', exru: 'Мои коллеги очень приятные.' },
+    { id: 'bm2', term: 'el centro cívico', def: 'lugar del barrio con actividades culturales', ru: 'культурный центр района (кружки, занятия)', ex: 'En el centro cívico aprendo a bailar.', exru: 'В центре района я учусь танцевать.' },
+    { id: 'bm3', term: 'el despacho', def: 'cuarto o oficina donde trabajas', ru: 'рабочий кабинет', ex: 'Mi despacho está cerca del de la directora.', exru: 'Мой кабинет рядом с кабинетом директора.' },
+    { id: 'bm4', term: 'agradable', def: 'que da una sensación buena o placentera', ru: 'приятный', ex: 'Es una persona muy agradable.', exru: 'Это очень приятный человек.' },
+    { id: 'bm5', term: 'cobrar', def: 'recibir dinero por tu trabajo', ru: 'получать деньги (зарплату)', ex: '¿Cuándo cobras?', exru: 'Когда тебе платят?' },
+    { id: 'bm6', term: 'el horario', def: 'las horas en que trabajas', ru: 'расписание, рабочий график', ex: 'Mi horario laboral es de nueve a cinco.', exru: 'Мой рабочий график — с девяти до пяти.' },
+    { id: 'bm7', term: 'la flexibilidad laboral', def: 'poder cambiar un poco tu horario de trabajo', ru: 'гибкий рабочий график', ex: 'Tengo flexibilidad laboral.', exru: 'У меня гибкий график.' },
+    { id: 'bm8', term: 'mantener a alguien', def: 'pagar sus gastos y cubrir sus necesidades', ru: 'содержать кого-то материально', ex: 'Una mujer puede mantener a un hombre.', exru: 'Женщина может содержать мужчину.' },
+    { id: 'bm9', term: 'repasar', def: 'volver a estudiar algo que ya has visto', ru: 'повторять пройденное', ex: 'Repaso la lección cada semana.', exru: 'Я повторяю урок каждую неделю.' },
+    { id: 'bm10', term: 'ser una máquina', def: 'ser muy bueno y muy eficaz en algo', ru: 'быть «машиной» — очень сильным в чём-то', ex: 'Mi compañera es una máquina.', exru: 'Моя коллега — просто машина (очень сильная).' }
+  ];
+  var MORDER = [4, 8, 1, 6, 9, 0, 3, 7, 2, 5];
+
+  var CHECKS = [
+    W('Usé «había» + participio para algo que pasó antes de otra cosa.', 'Использовал(а) «había» + причастие для действия, которое было раньше другого.'),
+    W('Usé «hoy ha sido…» o «ayer fue…» con el tiempo correcto.', 'Использовал(а) «hoy ha sido…» или «ayer fue…» в правильном времени.'),
+    W('Escribí mi horario con «de … a …» o «desde … hasta …».', 'Написал(а) расписание с «de … a …» или «desde … hasta …».'),
+    W('Usé «si lo necesito», «por las tardes» o «en festivos».', 'Использовал(а) «si lo necesito», «por las tardes» или «en festivos».'),
+    W('Revisé las tildes: había, habíamos, leído, escribí…', 'Проверил(а) ударения: había, habíamos, leído, escribí…')
+  ];
+
+  var SECS = [
+    { id: 'frases', label: 'Tus frases', title: 'Tus frases de la clase',
+      intro: W('Frases de la conversación de la clase, marcadas como <strong>correctas</strong> o <strong>para corregir</strong>, con la explicación en español y en ruso. Marca «Entendido» cuando entiendas el motivo.',
+               'Фразы из разговора на занятии: <strong>верные</strong> и <strong>с ошибками</strong>, с объяснением на испанском и русском. Отметьте «Entendido» («Понятно»), когда разберётесь.') },
+    { id: 'pluscuamperfecto', label: 'Pluscuamperfecto', title: 'Pretérito pluscuamperfecto', cheat: true,
+      intro: W('Pluscuamperfecto = «había, habías, había, habíamos, habíais, habían» + participio. Es el pasado del pasado.',
+               'Pluscuamperfecto = «había, habías, había, habíamos, habíais, habían» + причастие. Это «прошедшее в прошедшем»: действие, которое было раньше другого прошедшего действия.'),
+      groups: [
+        { title: W('A · Completa con había + participio', 'A · Впишите había + причастие'), items: QCLOZE },
+        { title: W('B · ¿Qué tiempo va aquí?', 'B · Какое время здесь нужно?'),
+          intro: W('Pregúntate: ¿qué pasó primero? Esa acción va en pluscuamperfecto.', 'Спросите себя: что произошло раньше? Это действие ставится в pluscuamperfecto.'), items: QCHOICE },
+        { title: W('C · Elige las dos piezas', 'C · Выберите обе части (haber и причастие)'), items: QSEL },
+        { title: W('D · Ordena la frase', 'D · Составьте предложение'), items: QORDER },
+        { title: W('E · Del ruso al español', 'E · С русского на испанский'), items: QRU }
+      ] },
+    { id: 'correcta', label: '¿Correcta?', title: '¿Está bien o mal?', groups: [{ items: CHOICE }],
+      intro: W('Lee la frase y elige la mejor versión. Si no hay nada que corregir, elige <strong>Correcta</strong>.',
+               'Прочитайте фразу и выберите лучший вариант. Если исправлять нечего, выберите <strong>Correcta</strong> («Верно»).') },
+    { id: 'corrige', label: 'Corrige', title: 'Corrige la frase', groups: [{ items: FIX }],
+      intro: W('Cada frase tiene un error. Escríbela bien. Hay varias respuestas posibles; no importan las mayúsculas ni los puntos. Cuidado con las tildes.',
+               'В каждой фразе есть ошибка. Напишите её правильно. Возможны разные варианты; заглавные буквы и знаки препинания не важны. Следите за ударениями.') },
+    { id: 'huecos', label: 'Huecos', title: 'Completa los huecos', groups: [{ items: CLOZE }],
+      intro: W('Escribe el verbo en la forma correcta. Mira los acentos: aquí cuentan.', 'Впишите глагол в правильной форме. Следите за ударениями: здесь они считаются.') },
+    { id: 'preposiciones', label: 'Preposiciones', title: 'La palabra pequeña', groups: [{ items: SEL }],
+      intro: W('Elige la preposición o la palabra correcta en cada hueco.', 'Выберите правильный предлог или слово в каждом пропуске.') },
+    { id: 'orden', label: 'Ordena', title: 'Ordena la frase', groups: [{ items: ORDER }],
+      intro: W('Toca las palabras en el orden correcto. Toca una palabra de la línea para quitarla.', 'Нажимайте на слова в правильном порядке. Чтобы убрать слово, нажмите на него в строке.') },
+    { id: 'vocab', label: 'Vocabulario', title: 'Vocabulario del trabajo', groups: [{ items: MATCH }],
+      intro: W('Toca una palabra y después su significado.', 'Нажмите на слово, затем на его значение.') },
+    { id: 'escribir', label: 'Escribe', title: 'Cuéntame tu primer día',
+      intro: W('Escribe cinco o seis frases. Tu texto se guarda en este navegador.', 'Напишите пять-шесть предложений. Текст сохраняется в этом браузере.') }
+  ];
+  function secItems(sec) { var a = []; (sec.groups || []).forEach(function (g) { a = a.concat(g.items); }); return a; }
+  var ITEMS = {}, ALL = [];
+  SECS.forEach(function (sec) {
+    (sec.groups || []).forEach(function (g) { g.items.forEach(function (it, i) { it.n = i + 1; }); });
+    secItems(sec).forEach(function (it) { ITEMS[it.id] = it; ALL.push(it); });
+  });
+
+  /* ---------- STATE HELPERS ---------- */
+  function seed(it, t) {
+    if (it.kind === 'part') { t.sel = it.irr.slice(); t.vals = it.parts.slice(); }
+    else if (it.kind === 'choice') { t.pick = it.c; }
+    else if (it.kind === 'type') { t.val = it.model; }
+    else if (it.kind === 'sel') { t.vals = it.ans.slice(); }
+    else if (it.kind === 'order') { t.order = it.sol.slice(); }
+  }
+  function tOf(it) {
+    if (!T[it.id]) {
+      T[it.id] = {};
+      if (S.q[it.id] && S.q[it.id].ok) { seed(it, T[it.id]); T[it.id].res = { ok: true }; }
+    }
+    return T[it.id];
+  }
+  function plainAnswer(it) {
+    switch (it.kind) {
+      case 'part': return it.ans;
+      case 'choice': return it.o[it.c];
+      case 'type': return it.model;
+      case 'sel': return it.ans.join(' ');
+      case 'order': return it.accept[0];
+    }
+    return it.def || '';
+  }
+  function promptOf(it) { return it.s || (it.verbs ? it.verbs.join(' - ') : '') || it.term || ''; }
+  function givenOf(it, t) {
+    if (it.kind === 'part') return (t.sel || []).join('+') + ' / ' + (t.vals || []).join(', ');
+    if (it.kind === 'type') return t.val || '';
+    if (it.kind === 'sel') return (t.vals || []).join(' ');
+    if (it.kind === 'order') return (t.order || []).map(function (i) { return it.tokens[i]; }).join(' ');
+    return '';
+  }
+  function record(id, ok, given) {
+    var st = S.q[id] || (S.q[id] = { a: 0, ok: false, f: false });
+    st.a++;
+    if (st.a === 1 && ok) st.f = true;
+    if (ok) st.ok = true;
+    save();
+    if (window.Tracker && window.Tracker.answer) {
+      var it = ITEMS[id];
+      window.Tracker.answer({ id: id, section: S.tab, ok: !!ok, given: given, expected: plainAnswer(it), prompt: promptOf(it), attempt: st.a });
+    }
+  }
+  function stats() {
+    var done = 0, ok = 0, first = 0;
+    ALL.forEach(function (it) {
+      var s = S.q[it.id];
+      if (s && s.a > 0) done++;
+      if (s && s.ok) ok++;
+      if (s && s.f) first++;
+    });
+    return { done: done, ok: ok, first: first, total: ALL.length };
+  }
+  function secCount(sec) {
+    if (sec.id === 'frases') {
+      return REVIEW.filter(function (r) { return S.und[r.id]; }).length + '/' + REVIEW.length;
+    }
+    if (sec.id === 'escribir') {
+      return CHECKS.filter(function (_, i) { return S.chk['k' + i]; }).length + '/' + CHECKS.length;
+    }
+    var its = secItems(sec);
+    return its.filter(function (it) { return S.q[it.id] && S.q[it.id].ok; }).length + '/' + its.length;
+  }
+  function updateProgress() {
+    var s = stats();
+    document.getElementById('s-ok').textContent = s.ok;
+    document.getElementById('s-tot').textContent = ' / ' + s.total;
+    document.getElementById('s-first').textContent = s.first;
+    document.getElementById('s-done').textContent = s.done;
+    var bar = document.getElementById('bar');
+    bar.setAttribute('aria-valuemax', s.total);
+    bar.setAttribute('aria-valuenow', s.ok);
+    document.getElementById('barfill').style.width = (s.total ? (100 * s.ok / s.total) : 0) + '%';
+    SECS.forEach(function (sec) {
+      var el = document.querySelector('[data-cnt="' + sec.id + '"]');
+      if (el) el.textContent = secCount(sec);
+    });
+  }
+
+  /* ---------- RENDER ---------- */
+  function renderNav() {
+    document.getElementById('tabs').innerHTML = SECS.map(function (sec) {
+      return '<button type="button" class="tab" role="tab" data-act="tab" data-tab="' + sec.id + '" aria-selected="' + (S.tab === sec.id) + '">' +
+        esc(sec.label) + ' <span class="cnt" data-cnt="' + sec.id + '">' + secCount(sec) + '</span></button>';
+    }).join('');
+  }
+
+  function whyHtml(why, cls) {
+    return '<p class="why es ' + (cls || '') + '">' + esc(why.es) + '</p><p class="why ru ' + (cls || '') + '" lang="ru">' + esc(why.ru) + '</p>';
+  }
+
+  function rReview() {
+    var bad = REVIEW.filter(function (r) { return r.v !== 'ok'; }).length, good = REVIEW.length - bad;
+    var h = '<p class="intro"><strong>' + REVIEW.length + ' frases:</strong> ' + good + ' correctas y ' + bad + ' para corregir. <span class="ru" lang="ru">· ' +
+      REVIEW.length + ' фраз: ' + good + ' верных и ' + bad + ' с ошибками.</span></p><div class="rvlist">';
+    REVIEW.forEach(function (r) {
+      var isOk = r.v === 'ok';
+      h += '<article class="rv ' + (isOk ? 'ok' : 'bad') + '"><div class="rvtop">' +
+        '<span class="stat ' + (isOk ? 'ok' : 'bad') + '">' + (isOk ? '✓ Correcta <span class="ru" lang="ru">· верно</span>' : '✕ Corregir <span class="ru" lang="ru">· исправить</span>') + '</span>' +
+        '<span class="tagc">' + esc(r.tag) + '</span>' +
+        '<label class="und"><input type="checkbox" data-act="und" data-id="' + r.id + '"' + (S.und[r.id] ? ' checked' : '') + '> Entendido <span class="ru" lang="ru">· Понятно</span></label></div>';
+      if (isOk) {
+        h += '<div><span class="lab">En la clase <span class="ru" lang="ru">· На уроке</span></span><p class="better">' + esc(r.said) + '</p></div>';
+      } else {
+        h += '<div class="cmp"><div><span class="lab">En la clase <span class="ru" lang="ru">· На уроке</span></span><p class="said">' + esc(r.said) + '</p></div>' +
+          '<div><span class="lab">Mejor <span class="ru" lang="ru">· Лучше</span></span><p class="better"><mark>' + esc(r.fix) + '</mark></p></div></div>';
+      }
+      h += '<div>' + whyHtml(r.why, 'rvwhy') + '</div></article>';
+    });
+    return h + '</div>';
+  }
+
+  function rCheat2() {
+    var rows = [['yo', 'я', 'había', 'había hablado'], ['tú', 'ты', 'habías', 'habías comido'], ['él / ella / usted', 'он / она / Вы', 'había', 'había vivido'],
+      ['nosotros', 'мы', 'habíamos', 'habíamos abierto'], ['vosotros', 'вы', 'habíais', 'habíais hecho'], ['ellos / ustedes', 'они / Вы (мн. ч.)', 'habían', 'habían puesto']];
+    var four = [['Hoy ha sido mi primer día.', 'Сегодня был мой первый день.', 'pretérito perfecto: hoy, esta semana · «сегодня, на этой неделе»'],
+      ['Ayer fue mi último día.', 'Вчера был мой последний день.', 'pretérito indefinido: ayer, el año pasado · «вчера, в прошлом году»'],
+      ['Antes hacía estas tareas todos los días.', 'Раньше я каждый день делала эти задачи.', 'imperfecto: costumbre, descripción · «привычка, описание»'],
+      ['Cuando me llamaron, ya había encontrado otro trabajo.', 'Когда мне позвонили, я уже нашла другую работу.', 'pluscuamperfecto: antes de otra acción · «раньше другого действия»']];
+    var marks = [['ya', 'уже'], ['todavía no', 'ещё не'], ['nunca / jamás', 'никогда'], ['antes (de)', 'раньше, перед'], ['cuando', 'когда'], ['hasta entonces', 'до тех пор'], ['dijo que… / no sabía que…', 'сказал(а), что… / не знал(а), что…']];
+    return '<section class="cheat" aria-labelledby="chh2"><h3 class="gh" id="chh2">Chuleta <span class="ru" lang="ru">· Шпаргалка</span></h3>' +
+      '<p>Pretérito pluscuamperfecto = imperfecto de «haber» + participio. Se usa para una acción que pasó <strong>antes</strong> de otra acción o de un momento en el pasado.</p>' +
+      '<p class="ru" lang="ru">Pretérito pluscuamperfecto = imperfecto глагола «haber» + причастие. Используется для действия, которое произошло <strong>раньше</strong> другого действия или момента в прошлом.</p>' +
+      '<div class="tline" aria-label="Línea de tiempo">' +
+      '<div class="tl first"><span class="lab">Primero <span class="ru" lang="ru">· Сначала</span></span><strong>mi jefa había firmado el contrato</strong></div><span class="tarrow" aria-hidden="true">→</span>' +
+      '<div class="tl"><span class="lab">Después <span class="ru" lang="ru">· Потом</span></span><strong>llegué a la oficina</strong></div><span class="tarrow" aria-hidden="true">→</span>' +
+      '<div class="tl"><span class="lab">Hoy <span class="ru" lang="ru">· Сегодня</span></span><strong>lo cuento</strong></div></div>' +
+      '<p>Cuando llegué, mi jefa ya había firmado el contrato. <span class="ru" lang="ru">· Когда я пришла, начальница уже подписала контракт.</span></p>' +
+      '<div class="tblwrap"><table class="tbl"><thead><tr><th>Persona · Лицо</th><th>haber</th><th>Ejemplo · Пример</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td>' + esc(r[0]) + ' <span class="ru" lang="ru">· ' + esc(r[1]) + '</span></td><td class="hab">' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div>' +
+      '<div><h4>Participios <span class="ru" lang="ru">· Причастия</span></h4><p>-ar → <strong>-ado</strong> · -er / -ir → <strong>-ido</strong> (con tilde si hay vocal fuerte delante: <strong>leído, oído, creído</strong>) · irregulares: abierto, dicho, escrito, hecho, puesto, visto, vuelto…</p>' +
+      '<p class="ru" lang="ru">-ar → -ado · -er / -ir → -ido (с ударением, если перед ним гласная: leído, oído, creído) · неправильные: abierto, dicho, escrito, hecho, puesto, visto, vuelto…</p></div>' +
+      '<div><h4>Cuatro tiempos con el trabajo <span class="ru" lang="ru">· Четыре времени о работе</span></h4><div class="tblwrap"><table class="tbl"><tbody>' +
+      four.map(function (r) { return '<tr><td><strong>' + esc(r[0]) + '</strong><br><span class="ru" lang="ru">' + esc(r[1]) + '</span></td><td>' + esc(r[2]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>' +
+      '<div><h4>Palabras que acompañan <span class="ru" lang="ru">· Слова-маркеры</span></h4><ul class="pairs2">' +
+      marks.map(function (m) { return '<li><strong>' + esc(m[0]) + '</strong> <span class="ru" lang="ru">· ' + esc(m[1]) + '</span></li>'; }).join('') + '</ul></div>' +
+      '<p>Recuerda: la «í» de «había» siempre lleva tilde. <span class="ru" lang="ru">· Помните: «í» в «había» всегда с ударением.</span></p></section>';
+  }
+
+  function answerHtml(it) {
+    switch (it.kind) {
+      case 'part': return esc(it.ans);
+      case 'choice': return esc(it.o[it.c]);
+      case 'type':
+        if (it.cloze) {
+          var p = it.s.split('___');
+          return esc(p[0]) + '<mark>' + esc(it.model) + '</mark>' + esc((p[1] || '').replace(/^\s*\([^)]*\)/, ''));
+        }
+        return esc(it.model);
+      case 'sel':
+        return it.s.split('{}').map(function (p, i) { return esc(p) + (i < it.ans.length ? '<mark>' + esc(it.ans[i]) + '</mark>' : ''); }).join('');
+      case 'order': return esc(it.accept[0]);
+    }
+    return '';
+  }
+
+  function fbHtml(it, t) {
+    if (t.msg) return '<p class="msg" role="status">' + biw(t.msg) + '</p>';
+    if (!t.res) return '';
+    var r = t.res;
+    var h = '<div class="fb ' + (r.ok ? 'ok' : 'bad') + '" role="status"><strong class="v ' + (r.ok ? 'ok' : 'bad') + '">' +
+      (r.ok ? '✓ Correcto <span class="ru" lang="ru">· Верно</span>' : '✕ Todavía no <span class="ru" lang="ru">· Пока нет</span>') + '</strong>';
+    if (r.note) h += '<p>' + biw(r.note) + '</p>';
+    h += '<p class="ans">' + answerHtml(it) + '</p>' + whyHtml(it.why) + '</div>';
+    return h;
+  }
+
+  function renderItem(it) {
+    var t = tOf(it), st = S.q[it.id] || { a: 0, ok: false };
+    var solved = !!st.ok, body = '', needCheck = true, dis = solved ? ' disabled' : '';
+    if (it.kind === 'part') {
+      var sel = t.sel || [], vals = t.vals || ['', ''];
+      body = '<p class="q">' + bi('Marca los dos verbos con participio irregular y escríbelos.', 'Отметьте два глагола с неправильным причастием и впишите их.') + '</p><div class="chips">' +
+        it.verbs.map(function (v) {
+          return '<button type="button" class="chip" data-act="tog" data-id="' + it.id + '" data-v="' + esc(v) + '" aria-pressed="' + (sel.indexOf(v) >= 0) + '"' + dis + '>' + esc(v) + '</button>';
+        }).join('') + '</div><div class="lines">' +
+        [0, 1].map(function (i) {
+          return '<input class="blank wide" id="in-' + it.id + '-' + i + '" data-role="pv" data-id="' + it.id + '" data-i="' + i + '" data-enter="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Participio irregular ' + (i + 1) + '" value="' + esc(vals[i] || '') + '"' + dis + '>';
+        }).join('') + '</div>';
+    } else if (it.kind === 'choice') {
+      needCheck = false;
+      body = '<p class="sent big"' + (it.lang ? ' lang="' + it.lang + '"' : '') + '>' + esc(it.s) + '</p><div class="opts">' +
+        it.o.map(function (o, i) {
+          var good = solved && i === it.c, bad = (t.wrong || []).indexOf(i) >= 0;
+          return '<button type="button" class="opt' + (good ? ' good' : '') + (bad ? ' bad' : '') + '" data-act="pick" data-id="' + it.id + '" data-i="' + i + '"' + dis + '><span class="L">' + 'ABC'.charAt(i) + '</span><span>' + esc(o) + '</span></button>';
+        }).join('') + '</div>';
+    } else if (it.kind === 'type') {
+      var inp = '<input class="' + (it.cloze ? 'blank' : 'full') + '" id="in-' + it.id + '-0" data-role="val" data-id="' + it.id + '" data-enter="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + (it.cloze ? 'Hueco' : 'Frase corregida') + '" value="' + esc(t.val || '') + '"' + dis + '>';
+      if (it.cloze) {
+        var p = it.s.split('___');
+        body = '<p class="sent">' + esc(p[0]) + inp + esc(p[1] || '') + '</p>';
+      } else {
+        body = '<div><span class="lab">' + bi('Frase con error', 'Фраза с ошибкой') + '</span><p class="said">' + esc(it.s) + '</p></div>' +
+          '<div><label class="lab" for="in-' + it.id + '-0">' + bi('Escríbela bien', 'Напишите правильно') + '</label>' + inp + '</div>';
+      }
+    } else if (it.kind === 'sel') {
+      var parts = it.s.split('{}');
+      body = '<p class="sent">' + parts.map(function (p, i) {
+        var s = esc(p);
+        if (i < it.ans.length) {
+          s += '<select data-role="sel" data-id="' + it.id + '" data-i="' + i + '" aria-label="Hueco ' + (i + 1) + '"' + dis + '><option value="">…</option>' +
+            it.opts[i].map(function (o) { return '<option value="' + esc(o) + '"' + ((t.vals || [])[i] === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+        }
+        return s;
+      }).join('') + '</p>';
+    } else if (it.kind === 'order') {
+      var placed = t.order || [];
+      body = '<div class="zone" aria-label="Tu frase">' + placed.map(function (i) {
+        return '<button type="button" class="tok placed" data-act="odel" data-id="' + it.id + '" data-i="' + i + '"' + dis + '>' + esc(it.tokens[i]) + '</button>';
+      }).join('') + '</div><div class="bank" aria-label="Palabras">' + it.tokens.map(function (w, i) {
+        return placed.indexOf(i) >= 0 ? '' : '<button type="button" class="tok" data-act="oadd" data-id="' + it.id + '" data-i="' + i + '"' + dis + '>' + esc(w) + '</button>';
+      }).join('') + '</div>';
+    }
+    var actions = '';
+    if (needCheck && !solved) {
+      actions = '<div class="actions"><button type="button" class="btn" data-act="check" data-id="' + it.id + '">' +
+        (st.a ? bi('Comprobar otra vez', 'Ещё раз') : bi('Comprobar', 'Проверить')) + '</button>' +
+        (it.kind === 'order' ? '<button type="button" class="btn ghost" data-act="oclear" data-id="' + it.id + '">' + bi('Borrar', 'Стереть') + '</button>' : '') + '</div>';
+    }
+    var cls = solved ? ' ok' : (t.res && !t.res.ok ? ' bad' : '');
+    return '<article class="item' + cls + '" id="it-' + it.id + '"><div class="ihead"><span class="idx">' + it.n + '</span>' +
+      (st.a && !solved ? '<span class="tries">intentos · попыток: ' + st.a + '</span>' : '') + '</div>' + body + actions + fbHtml(it, t) + '</article>';
+  }
+
+  function refresh(id) {
+    var el = document.getElementById('it-' + id);
+    if (!el) return;
+    var tmp = document.createElement('div');
+    tmp.innerHTML = renderItem(ITEMS[id]);
+    el.replaceWith(tmp.firstElementChild);
+  }
+
+  function rMatch() {
+    var t = T.match || (T.match = { term: null, def: null, bad: null, badTerm: null });
+    var solved = function (id) { return !!(S.q[id] && S.q[id].ok); };
+    var terms = MATCH.map(function (m) {
+      var s = solved(m.id);
+      return '<button type="button" class="mbtn' + (s ? ' ok' : '') + (t.term === m.id ? ' sel' : '') + (t.bad && t.badTerm === m.id ? ' bad' : '') + '" data-act="mterm" data-id="' + m.id + '" aria-pressed="' + (t.term === m.id) + '"' + (s ? ' disabled' : '') + '>' + esc(m.term) + '</button>';
+    }).join('');
+    var defs = MORDER.map(function (i) {
+      var m = MATCH[i], s = solved(m.id);
+      return '<button type="button" class="mbtn' + (s ? ' ok' : '') + (t.def === m.id ? ' sel' : '') + (t.bad === m.id ? ' bad' : '') + '" data-act="mdef" data-id="' + m.id + '" aria-pressed="' + (t.def === m.id) + '"' + (s ? ' disabled' : '') + '>' +
+        esc(m.def) + '<span class="mru" lang="ru">' + esc(m.ru) + '</span></button>';
+    }).join('');
+    var done = MATCH.filter(function (m) { return solved(m.id); });
+    var msg = '';
+    if (t.bad) msg = '<p class="msg" role="status">' + bi('Ese no es. Prueba otra vez.', 'Это не то. Попробуйте ещё раз.') + '</p>';
+    else if (done.length === MATCH.length) {
+      var f = MATCH.filter(function (m) { return S.q[m.id] && S.q[m.id].f; }).length;
+      msg = '<div class="fb ok" role="status"><strong class="v ok">✓ Completo <span class="ru" lang="ru">· Готово</span></strong> <span>' + f + ' de ' + MATCH.length + ' a la primera · с первого раза.</span></div>';
+    }
+    var list = done.length ? '<ul class="pairs">' + done.map(function (m) {
+      return '<li><strong>' + esc(m.term) + '</strong> = ' + esc(m.def) + ' <span class="ru" lang="ru">· ' + esc(m.ru) + '</span><span class="ex">' + esc(m.ex) + '</span><span class="exru" lang="ru">' + esc(m.exru) + '</span></li>';
+    }).join('') + '</ul>' : '';
+    return '<div class="mgrid"><div class="mcol">' + terms + '</div><div class="mcol">' + defs + '</div></div><div style="margin-top:14px">' + msg + '</div>' + list;
+  }
+
+  function rWrite() {
+    var pr = [['qué has hecho hoy', 'что вы сегодня делали'], ['con quién has hablado', 'с кем вы говорили'], ['qué habías hecho antes (había + participio)', 'что вы уже сделали раньше (había + причастие)'], ['tu horario y tu flexibilidad', 'ваш график и его гибкость'], ['tu salario y tus condiciones', 'зарплата и условия']];
+    return '<div class="wbox"><div><span class="lab">Puedes hablar de <span class="ru" lang="ru">· О чём можно написать</span></span><ul class="prompts">' +
+      pr.map(function (p) { return '<li>' + esc(p[0]) + ' <span class="ru" lang="ru">· ' + esc(p[1]) + '</span></li>'; }).join('') + '</ul></div>' +
+      '<div><label class="lab" for="txt">Tu texto <span class="ru" lang="ru">· Ваш текст</span></label><textarea id="txt" data-role="txt" placeholder="Hoy ha sido mi primer día…" spellcheck="true">' + esc(S.txt || '') + '</textarea></div>' +
+      '<div class="actions"><button type="button" class="btn ghost" data-act="copy">' + bi('Copiar texto', 'Копировать') + '</button><span id="copymsg" class="lab" style="align-self:center;margin:0" role="status"></span></div>' +
+      '<fieldset class="chk" style="border:0;padding:0;margin:0"><legend class="lab">Revisa tu texto <span class="ru" lang="ru">· Проверьте текст</span></legend>' +
+      CHECKS.map(function (c, i) { return '<label><input type="checkbox" data-act="chk" data-k="k' + i + '"' + (S.chk['k' + i] ? ' checked' : '') + '><span>' + esc(c.es) + ' <span class="ru" lang="ru">· ' + esc(c.ru) + '</span></span></label>'; }).join('') + '</fieldset></div>';
+  }
+
+  function secHtml(sec) {
+    var h = '<h2 class="sh">' + esc(sec.title) + '</h2><p class="intro">' + sec.intro.es + '</p><p class="intro ru" lang="ru">' + sec.intro.ru + '</p>';
+    if (sec.id === 'frases') return h + rReview();
+    if (sec.id === 'vocab') return h + '<div id="matchbox">' + rMatch() + '</div>';
+    if (sec.id === 'escribir') return h + rWrite();
+    if (sec.cheat) h += rCheat2();
+    (sec.groups || []).forEach(function (g) {
+      if (g.title) {
+        h += '<h3 class="gh">' + esc(g.title.es) + ' <span class="ru" lang="ru">· ' + esc(g.title.ru) + '</span></h3>';
+        if (g.intro) h += '<p class="gintro">' + esc(g.intro.es) + ' <span class="ru" lang="ru">· ' + esc(g.intro.ru) + '</span></p>';
+      }
+      h += '<div class="grid">' + g.items.map(renderItem).join('') + '</div>';
+    });
+    return h;
+  }
+  function renderPanel() {
+    var sec = SECS.filter(function (s) { return s.id === S.tab; })[0] || SECS[0];
+    document.getElementById('panel').innerHTML = secHtml(sec);
+  }
+  function setTab(id) {
+    S.tab = id; save();
+    if (window.Tracker && window.Tracker.section) window.Tracker.section(id);
+    document.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === id)); });
+    renderPanel();
+    try { document.getElementById('tabs').scrollIntoView({ block: 'start' }); } catch (e) {}
+  }
+
+  /* ---------- CHECKING ---------- */
+  function evalItem(it, t) {
+    if (it.kind === 'part') {
+      var sel = t.sel || [], vals = t.vals || ['', ''];
+      if (sel.length !== 2) return { invalid: M.two };
+      if (!n1(vals[0] || '') || !n1(vals[1] || '')) return { invalid: M.two2 };
+      var selOk = sel.every(function (v) { return it.irr.indexOf(v) >= 0; });
+      var valOk = it.parts.slice().sort().join('|') === vals.map(n1).sort().join('|');
+      var note = null;
+      if (!selOk) note = N.verbs; else if (!valOk) note = N.parts;
+      return { ok: selOk && valOk, note: note };
+    }
+    if (it.kind === 'type') {
+      if (!n1(t.val || '')) return { invalid: M.ans };
+      return matchVar(t.val, it.variants, it.strict);
+    }
+    if (it.kind === 'sel') {
+      var v = t.vals || [];
+      for (var i = 0; i < it.ans.length; i++) { if (!v[i]) return { invalid: M.sel }; }
+      return { ok: it.ans.every(function (a, k) { return v[k] === a; }) };
+    }
+    if (it.kind === 'order') {
+      var o = t.order || [];
+      if (o.length !== it.tokens.length) return { invalid: M.all };
+      return matchVar(o.map(function (i) { return it.tokens[i]; }).join(' '), it.accept, false);
+    }
+    return { invalid: M.ans };
+  }
+  function doCheck(id) {
+    var it = ITEMS[id], t = tOf(it);
+    if (S.q[id] && S.q[id].ok) return;
+    var r = evalItem(it, t);
+    if (r.invalid) { t.msg = r.invalid; refresh(id); return; }
+    t.msg = null;
+    t.res = r;
+    record(id, !!r.ok, givenOf(it, t));
+    refresh(id);
+    updateProgress();
+    if (!r.ok && it.kind === 'type') { var f = document.getElementById('in-' + id + '-0'); if (f) f.focus(); }
+  }
+  function matchClick(kind, id) {
+    var t = T.match || (T.match = { term: null, def: null, bad: null, badTerm: null });
+    if (S.q[id] && S.q[id].ok) return;
+    t.bad = null; t.badTerm = null;
+    if (kind === 'term') t.term = id; else t.def = id;
+    if (t.term && t.def) {
+      var tid = t.term, did = t.def;
+      record(tid, tid === did, ITEMS[did].def);
+      if (tid !== did) { t.bad = did; t.badTerm = tid; }
+      t.term = null; t.def = null;
+      updateProgress();
+    }
+    document.getElementById('matchbox').innerHTML = rMatch();
+  }
+
+  /* ---------- EVENTS ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var a = b.dataset.act, id = b.dataset.id, it, t;
+    if (a === 'tab') { setTab(b.dataset.tab); return; }
+    if (a === 'check') { doCheck(id); return; }
+    if (a === 'tog') {
+      it = ITEMS[id]; t = tOf(it);
+      var sel = t.sel || (t.sel = []), v = b.dataset.v, ix = sel.indexOf(v);
+      if (ix >= 0) sel.splice(ix, 1); else { sel.push(v); if (sel.length > 2) sel.shift(); }
+      t.msg = null;
+      refresh(id);
+      var again = document.querySelector('[data-act="tog"][data-id="' + id + '"][data-v="' + v + '"]');
+      if (again) again.focus();
+      return;
+    }
+    if (a === 'pick') {
+      it = ITEMS[id]; t = tOf(it);
+      if (S.q[id] && S.q[id].ok) return;
+      var i = +b.dataset.i, ok = i === it.c;
+      t.pick = i; t.res = { ok: ok };
+      if (!ok) (t.wrong = t.wrong || []).push(i);
+      record(id, ok, it.o[i]); refresh(id); updateProgress();
+      return;
+    }
+    if (a === 'oadd' || a === 'odel' || a === 'oclear') {
+      it = ITEMS[id]; t = tOf(it);
+      if (S.q[id] && S.q[id].ok) return;
+      t.order = t.order || [];
+      if (a === 'oadd') t.order.push(+b.dataset.i);
+      else if (a === 'odel') t.order.splice(t.order.indexOf(+b.dataset.i), 1);
+      else t.order = [];
+      t.res = null; t.msg = null;
+      refresh(id);
+      return;
+    }
+    if (a === 'mterm') { matchClick('term', id); return; }
+    if (a === 'mdef') { matchClick('def', id); return; }
+    if (a === 'copy') {
+      var msg = document.getElementById('copymsg'), ta = document.getElementById('txt');
+      var fallback = function () { ta.focus(); ta.select(); if (msg) msg.textContent = 'Texto seleccionado: Ctrl/Cmd + C · Текст выделен: Ctrl/Cmd + C'; };
+      try { navigator.clipboard.writeText(ta.value).then(function () { if (msg) msg.textContent = 'Copiado · Скопировано'; }, fallback); } catch (err) { fallback(); }
+      return;
+    }
+    if (a === 'reset') {
+      if (!T._rc) {
+        T._rc = true; b.textContent = '¿Seguro? Pulsa otra vez · Уверены? Нажмите ещё раз';
+        setTimeout(function () { T._rc = false; var rb = document.getElementById('reset'); if (rb) rb.textContent = 'Empezar de nuevo · Начать заново'; }, 4000);
+      } else {
+        S = { q: {}, und: {}, chk: {}, txt: '', tab: S.tab };
+        Object.keys(T).forEach(function (k) { delete T[k]; });
+        save(); b.textContent = 'Empezar de nuevo · Начать заново';
+        renderPanel(); updateProgress();
+      }
+    }
+  });
+  document.addEventListener('input', function (e) {
+    var el = e.target, role = el.dataset && el.dataset.role;
+    if (!role) return;
+    if (role === 'val') { var t1 = tOf(ITEMS[el.dataset.id]); t1.val = el.value; t1.msg = null; }
+    else if (role === 'pv') { var t2 = tOf(ITEMS[el.dataset.id]); (t2.vals = t2.vals || ['', ''])[+el.dataset.i] = el.value; t2.msg = null; }
+    else if (role === 'txt') { S.txt = el.value; clearTimeout(T._tt); T._tt = setTimeout(save, 400); }
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.dataset.role === 'sel') { var t = tOf(ITEMS[el.dataset.id]); (t.vals = t.vals || [])[+el.dataset.i] = el.value; t.msg = null; return; }
+    if (el.dataset.act === 'und') { if (el.checked) S.und[el.dataset.id] = 1; else delete S.und[el.dataset.id]; save(); updateProgress(); return; }
+    if (el.dataset.act === 'chk') { if (el.checked) S.chk[el.dataset.k] = 1; else delete S.chk[el.dataset.k]; save(); updateProgress(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.enter) { e.preventDefault(); doCheck(e.target.dataset.id); }
+  });
+
+  var pb = document.getElementById('privacy');
+  if (pb) pb.addEventListener('click', function () { if (window.Tracker) window.Tracker.showConsent(); });
+  renderNav(); renderPanel(); updateProgress();
+  if (window.Tracker && window.Tracker.section) window.Tracker.section(S.tab);
+})();
+</script>
+</body>
+</html>
